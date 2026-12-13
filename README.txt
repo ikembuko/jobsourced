@@ -1,4 +1,4 @@
-JobSourced site package, built 2026-12-12
+JobSourced site package, built 2026-12-13
 
 Upload every file in this folder to the root of the jobsourced.com hosting.
 
@@ -7,6 +7,7 @@ r/<role>.html    A full page for each role and each merged listing, readable wit
                  index these. Share these addresses, for example https://jobsourced.com/r/m-swe.html.
 og/<role>.png    The link preview picture for each role. og/default.png is the picture for the home page.
 sitemap.xml      The list of every page, for search engines. robots.txt points to it.
+feed.xml         The job feed for aggregators: one entry per role and country it is open to.
 favicon.svg      The browser icon (favicon.ico and apple-touch-icon.png are copies for Safari and phones).
 
 Settings are at the top of the script inside index.html: referral links, the sign-up address, operator and contact.
