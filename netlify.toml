@@ -1,0 +1,4 @@
+# JobSourced is a pre-built static site. Netlify publishes the repository root as it is; there is no build step.
+[build]
+  publish = "."
+  command = ""
