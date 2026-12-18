@@ -2996,8 +2996,8 @@ function sendBiz(e) {
   const w = window.open(url, "_blank"); if (w) { try { w.opener = null; } catch (x) {} }
   const stName = { active: "Active", winding: "Winding down", defunct: "Defunct" }[bizSt];
   const steps = !BIZ_OPP[prog] ? "On micro1, choose your company status and a programme, then tap Continue."
-    : bizSt === "active" ? "On micro1, " + esc(prog) + " is already ticked: tap Continue."
-    : "On micro1, choose " + stName + ", tick " + esc(prog) + ", then tap Continue.";
+    : bizSt === "active" ? "On micro1, " + esc(prog) + " is already ticked further down: tap Continue at the bottom of the screen."
+    : "On micro1, choose " + stName + ", tick " + esc(prog) + " further down, then tap Continue at the bottom of the screen.";
   $("bizMsg").innerHTML = (w === null ? "Your browser blocked the new tab. " : "micro1's sign-up opened in a new tab. ") + steps + " " +
     (copied ? "Your email is copied: paste it on the next screen. " : "Enter " + esc(em) + " on the next screen. ") +
     '<a href="' + url.replace(/&/g, "&amp;") + '" target="_blank" rel="noopener sponsored">Open micro1\'s sign-up</a>';
