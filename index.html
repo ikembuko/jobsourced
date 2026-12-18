@@ -596,6 +596,9 @@ body.is-biz footer { background: #1A1A1A; box-shadow: 0 0 0 100vmax #1A1A1A; }
 .biz.rp > .back:hover { color: #FFFFFF; }
 .biz.rp .rhero .cat { color: #D9BF8C; }
 .biz.rp .rhero .lede { color: rgba(255, 255, 255, 0.72); }
+.biz .sum-name { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 15px; color: #000; }
+.biz .sum-data { margin: 0; font-size: 14px; line-height: 1.5; color: #3C4842; padding: 12px 14px; background: #FAF8F2; border: 1px solid #EEEAE0; border-radius: 10px; }
+.biz .sum-data strong { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="afba6a1b-452e-453f-9350-a9ff25c06b3d"></script>
 </head>
@@ -702,8 +705,10 @@ body.is-biz footer { background: #1A1A1A; box-shadow: 0 0 0 100vmax #1A1A1A; }
         <p class="lede">AI labs pay companies for the data built up in their work: documents, code, design files and video of work being done. JobSourced introduces companies to micro1, a US data company that runs five licensing programmes. Companies that are winding down or have closed can take part in three of them.</p></header>
       <div class="rgrid">
         <aside class="sum" id="enquire">
-          <p class="sumpay"><span class="amt">$20K to $3M+</span><span class="per">paid to the company by micro1 for approved data, depending on the programme. Video is paid per approved hour.</span></p>
-          <dl class="sfacts"><div><dt>Buyer</dt><dd>micro1</dd></div><div><dt>Programmes</dt><dd>5</dd></div><div><dt>Company size</dt><dd>From 3 employees, depending on the programme</dd></div><div><dt>Company status</dt><dd>Active, winding down or defunct</dd></div><div><dt>Cost to the company</dt><dd>None</dd></div></dl>
+          <p class="sum-name" id="sumName">4 programmes for active companies</p>
+          <p class="sumpay"><span class="amt" id="sumAmt">$8/hour to $3M+</span><span class="per" id="sumPer">paid to the company by micro1, depending on the programme</span></p>
+          <p class="sum-data" id="sumData" hidden></p>
+          <dl class="sfacts" id="sumFacts"></dl>
           <form class="biz-form" id="bizForm" novalidate>
             <h2 class="bz-h">Register interest</h2>
             <label>Programme<select name="programme" required><option value="">Choose one</option><option data-st="active">Enterprise Data Partners</option><option data-st="winding defunct">Defunct Company Data Partnership</option><option data-st="active winding defunct">Design and Engineering Data License</option><option data-st="active winding defunct">Codebase License</option><option data-st="active">Video Data Collection Partnership</option><option>Not sure yet</option></select></label>
@@ -763,7 +768,7 @@ body.is-biz footer { background: #1A1A1A; box-shadow: 0 0 0 100vmax #1A1A1A; }
             <p class="fine">Requirements and payments are micro1's own, read on its company portal on 17 December 2026. Payment is for data micro1 approves. micro1 can change these at any time, and its portal is the reference.</p></section>
           <section class="sec"><h2>How it works</h2>
             <ol class="steps">
-              <li><div><strong>Fill in the form on this page</strong><p>We save your contact details, and micro1's company registration opens.</p></div></li>
+              <li><div><strong>Register interest on this page</strong><p>We save your email, and micro1's sign-up opens with your programme selected.</p></div></li>
               <li><div><strong>Set up the company profile</strong><p>An authorised person creates the profile on micro1's portal and lists the data the company holds.</p></div></li>
               <li><div><strong>micro1 reviews it</strong><p>Its team decides whether the data fits a partnership. It can decline.</p></div></li>
               <li><div><strong>Agree terms with micro1</strong><p>The contract is between the company and micro1. The company then transfers the data micro1 approved.</p></div></li>
@@ -2937,6 +2942,34 @@ function route() {
 // Business page: saves the contact to the sign-up table, then opens micro1's company registration through the referral link.
 const COMPANY_REF_URL = "https://company.micro1.ai/register/?referralCode=bd314886-7a73-44e0-b64e-34806669bdc5&utm_source=referral&utm_medium=share&utm_campaign=job_referral";
 const BIZ_OPP = { "Enterprise Data Partners": "410d388e-d3d9-40e2-9079-c43a79d6b9cf", "Defunct Company Data Partnership": "395bf7c1-9601-446a-8f78-058722bf55e6", "Design and Engineering Data License": "01a27079-e0c1-77b3-9228-62196bd92ba2", "Codebase License": "01a25bd6-3b40-709f-8e48-69005b6aac4c", "Video Data Collection Partnership": "c8d312f9-a368-48d2-9990-05c689b4009e" };
+const BIZ_INFO = {
+  "Enterprise Data Partners": { amt: "$100K to $3M+", per: "per approved data package", data: "SOPs, knowledge bases, CRM metadata, project histories, QA processes and operational communications.", f: [["Size", "30 or more employees"], ["Industry", "Any"], ["Markets", "US and Western markets"], ["Language", "English"], ["Sign-up", "Work email"]] },
+  "Defunct Company Data Partnership": { amt: "$100K to $3M+", per: "per approved data package", data: "The records, documents and files of a company that is no longer operating.", f: [["Size", "30 or more employees at peak"], ["Industry", "Any"], ["Countries", "US, UK, Canada, India, Australia, Singapore, Ireland, Netherlands, Germany, France"], ["Language", "English"], ["Sign-up", "Work email"]] },
+  "Design and Engineering Data License": { amt: "$20K to $1M+", per: "per approved data package", data: "CAD, BIM and CAM files, drawings, specifications, bills of materials, shop and inspection records, PCB designs, firmware and controls code.", f: [["Size", "Any"], ["Industry", "Manufacturing, industrial machinery, architecture, engineering, construction, electronics"], ["Region", "Worldwide, except sanctioned countries and China"], ["Language", "English preferred"], ["Sign-up", "Work email"]] },
+  "Codebase License": { amt: "$20K to $1M", per: "per approved data package", data: "Codebases, gaming and non-gaming, with the supporting software development (SDLC) data.", f: [["Size", "5 or more employees"], ["Industry", "Software companies and gaming studios"], ["Region", "North America"], ["Language", "English"], ["Sign-up", "Work email"]] },
+  "Video Data Collection Partnership": { amt: "$8 to $10", per: "per hour of approved video", data: "Ongoing video of employees doing their day-to-day work.", f: [["Size", "3 or more employees"], ["Industry", "Any"], ["Region", "Worldwide"], ["Language", "English"], ["Sign-up", "Personal email accepted"]] }
+};
+const BIZ_ST = {
+  active: { name: "4 programmes for active companies", amt: "$8/hour to $3M+", size: "Depends on the programme" },
+  winding: { name: "3 programmes for companies winding down", amt: "$20K to $3M+", size: "Depends on the programme" },
+  defunct: { name: "3 programmes for defunct companies", amt: "$20K to $3M+", size: "Depends on the programme" }
+};
+let bizSt = "active";
+function bizPanel() {
+  const prog = $("bizForm").elements.programme.value, p = BIZ_INFO[prog], dl = (rows) => rows.map(r => "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>").join("");
+  if (p) {
+    $("sumName").textContent = prog;
+    $("sumAmt").textContent = p.amt; $("sumPer").textContent = p.per + ", paid to the company by micro1";
+    $("sumData").innerHTML = "<strong>Data micro1 wants</strong>" + esc(p.data); $("sumData").hidden = false;
+    $("sumFacts").innerHTML = dl(p.f.concat([["Cost to the company", "None"]]));
+  } else {
+    const o = BIZ_ST[bizSt];
+    $("sumName").textContent = o.name;
+    $("sumAmt").textContent = o.amt; $("sumPer").textContent = "paid to the company by micro1, depending on the programme";
+    $("sumData").hidden = true;
+    $("sumFacts").innerHTML = dl([["Buyer", "micro1"], ["Company size", o.size], ["Cost to the company", "None"], ["Next step", "Choose a programme to see what data it needs"]]);
+  }
+}
 function bizStatus(st) {
   const lab = { active: "active companies", winding: "companies winding down", defunct: "defunct companies" }[st];
   let n = 0;
@@ -2946,9 +2979,9 @@ function bizStatus(st) {
   [...sel.options].forEach(o => { if (o.dataset.st) { o.hidden = o.disabled = !o.dataset.st.split(" ").includes(st); } });
   if (sel.selectedOptions[0] && sel.selectedOptions[0].disabled) sel.value = "";
   $("pgCount").textContent = n + " programmes open to " + lab;
-  bizMark();
+  bizSt = st; bizMark();
 }
-function bizMark() { const v = $("bizForm").elements.programme.value; document.querySelectorAll(".pg").forEach(c => { const b = c.querySelector(".pg-pick"), on = b.dataset.prog === v; c.classList.toggle("is-on", on); b.textContent = on ? "Selected" : "Choose this programme"; b.setAttribute("aria-pressed", on); }); }
+function bizMark() { const v = $("bizForm").elements.programme.value; document.querySelectorAll(".pg").forEach(c => { const b = c.querySelector(".pg-pick"), on = b.dataset.prog === v; c.classList.toggle("is-on", on); b.textContent = on ? "Selected" : "Choose this programme"; b.setAttribute("aria-pressed", on); });  bizPanel(); }
 function bizUrl(prog) { const id = BIZ_OPP[prog]; return id ? COMPANY_REF_URL.replace("/register/?", "/register?") + "&opportunity=" + id : COMPANY_REF_URL; }
 function sendBiz(e) {
   e.preventDefault();
