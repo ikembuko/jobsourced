@@ -206,7 +206,16 @@ h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(32px, 
 .st:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .pg-count { font-family: var(--font-display); font-weight: 700; font-size: 17px; margin: 0 0 14px; }
 .pg[hidden] { display: none; }
-@media (max-width: 760px) { .st-pick { grid-template-columns: minmax(0, 1fr); } }
+.st-desc { display: none; }
+@media (max-width: 760px) {
+  .st-pick { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 4px; margin: 0 0 10px; background: #F1F0EC; border-radius: 14px; }
+  .st { align-items: center; justify-content: center; text-align: center; padding: 11px 4px; border: 0; border-radius: 10px; background: transparent; }
+  .st strong { font-size: 14px; line-height: 1.2; }
+  .st span { display: none; }
+  .st:hover { border-color: transparent; }
+  .biz .st[aria-checked="true"] { background: var(--lux); color: #FFFFFF; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+  .st-desc { display: block; margin: 0 0 22px; font-size: 14px; color: var(--muted); }
+}
 .pg-intro { margin: 0 0 18px; color: var(--muted); }
 .pg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
 .pg { position: relative; border: 1px solid #E8E4D9; border-radius: 16px; padding: 30px 32px 28px; background: var(--surface); box-shadow: 0 1px 2px rgba(19,32,27,.04), 0 24px 48px -32px rgba(19,32,27,.22); overflow: hidden; }
@@ -848,6 +857,7 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
               <button type="button" class="st" role="radio" aria-checked="false" data-st="winding"><strong>Winding down</strong><span>Closing, or no longer taking on new business</span></button>
               <button type="button" class="st" role="radio" aria-checked="false" data-st="defunct"><strong>Defunct</strong><span>No longer operating</span></button>
             </div>
+            <p class="st-desc" id="stDesc">Operating and taking on business</p>
             <h3 class="pg-count" id="pgCount" aria-live="polite">3 programmes open to active companies</h3>
             <ol class="pg-list">
               <li class="pg" data-st="active">
@@ -3120,6 +3130,7 @@ function bizStatus(st) {
   [...sel.options].forEach(o => { if (o.dataset.st) { o.hidden = o.disabled = !o.dataset.st.split(" ").includes(st); } });
   if (sel.selectedOptions[0] && sel.selectedOptions[0].disabled) sel.value = "";
   $("pgCount").textContent = n + " programmes open to " + lab;
+  { const on = document.querySelector('.st[data-st="' + st + '"] span'); if (on && $("stDesc")) $("stDesc").textContent = on.textContent; }
   bizSt = st; bizMark();
 }
 function bizMark() { const v = $("bizForm").elements.programme.value; document.querySelectorAll(".pg").forEach(c => { const b = c.querySelector(".pg-pick"), on = b.dataset.prog === v; c.classList.toggle("is-on", on); b.textContent = on ? "Selected" : "Choose this programme"; b.setAttribute("aria-pressed", on); });  bizPanel(); }
