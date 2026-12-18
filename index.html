@@ -193,6 +193,27 @@ h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(32px, 
 .biz .rmain { padding: 8px 28px 20px; }
 .biz .rmain .sec { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 22px 0; }
 .biz .rmain .sec:last-child { border-bottom: 0; }
+.pg-intro { margin: 0 0 18px; color: var(--muted); }
+.pg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.pg { position: relative; border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px 22px; background: var(--surface); box-shadow: 0 1px 0 rgba(19,32,27,.04), 0 12px 32px -20px rgba(19,32,27,.28); overflow: hidden; }
+.pg::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--accent), #B8975A); }
+.pg-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.pg-name h3 { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.2; letter-spacing: -.2px; margin: 0 0 10px; }
+.pg-open { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pg-lab { font-size: 12px; color: var(--muted); margin-right: 2px; }
+.pg-pill { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--tint); border-radius: 999px; padding: 3px 10px; }
+.pg-pay { margin: 0; text-align: right; flex: none; }
+.pg-amt { display: block; font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1.1; letter-spacing: -.5px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.pg-per { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
+.pg-desc { margin: 16px 0 0; max-width: 62ch; }
+.pg-spec { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
+.pg-spec div { display: flex; flex-direction: column; gap: 2px; }
+.pg-spec dt { font-size: 12px; color: var(--muted); }
+.pg-spec dd { margin: 0; font-weight: 600; font-size: 14px; }
+.pg-pick { margin-top: 18px; font: inherit; font-weight: 600; font-size: 14px; color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.pg-pick:hover { background: var(--accent); color: var(--on-accent); }
+.pg-pick:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 760px) { .pg { padding: 20px 18px 18px; } .pg-top { flex-direction: column; gap: 12px; } .pg-pay { text-align: left; } .pg-spec { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .biz-cards { grid-template-columns: minmax(0, 1fr); } .biz .rmain { padding: 4px 18px 12px; } }
 .sec h2 { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.25; letter-spacing: -0.015em; }
 .sec ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px; }
@@ -660,23 +681,44 @@ body { overflow-x: clip; overscroll-behavior-x: none; max-width: 100%; }
         </aside>
         <div class="rmain">
           <section class="sec"><h2>Five programmes micro1 runs</h2>
-            <div class="biz-cards">
-              <div class="biz-card"><h3>Enterprise Data Partners</h3>
-                <p>Internal documentation from established companies: SOPs, knowledge bases, CRM metadata, project histories, QA processes and operational communications.</p>
-                <dl class="sfacts"><div><dt>Open to</dt><dd>Active companies</dd></div><div><dt>Size</dt><dd>30 or more employees</dd></div><div><dt>Industry</dt><dd>Any</dd></div><div><dt>Markets</dt><dd>US and Western markets</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Paid</dt><dd>$100K to $3M+</dd></div><div><dt>Sign-up</dt><dd>Work email</dd></div></dl></div>
-              <div class="biz-card"><h3>Codebase License</h3>
-                <p>Codebases, gaming and non-gaming, with the supporting software development data.</p>
-                <dl class="sfacts"><div><dt>Open to</dt><dd>Active, winding down or defunct</dd></div><div><dt>Size</dt><dd>5 or more employees</dd></div><div><dt>Industry</dt><dd>Software companies and gaming studios</dd></div><div><dt>Region</dt><dd>North America</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Paid</dt><dd>$20K to $1M</dd></div><div><dt>Sign-up</dt><dd>Work email</dd></div></dl></div>
-              <div class="biz-card"><h3>Design and Engineering Data License</h3>
-                <p>CAD, BIM and CAM files, drawings, specifications, bills of materials, shop and inspection records, PCB designs, firmware and controls code.</p>
-                <dl class="sfacts"><div><dt>Open to</dt><dd>Active, winding down or defunct</dd></div><div><dt>Size</dt><dd>Any</dd></div><div><dt>Industry</dt><dd>Manufacturing, industrial machinery, architecture, engineering, construction, electronics</dd></div><div><dt>Region</dt><dd>Worldwide, except sanctioned countries and China</dd></div><div><dt>Language</dt><dd>English preferred</dd></div><div><dt>Paid</dt><dd>$20K to $1M+</dd></div><div><dt>Sign-up</dt><dd>Work email</dd></div></dl></div>
-              <div class="biz-card"><h3>Video Data Collection Partnership</h3>
-                <p>Ongoing video of employees doing their day-to-day work, used to train and evaluate AI.</p>
-                <dl class="sfacts"><div><dt>Open to</dt><dd>Active companies</dd></div><div><dt>Size</dt><dd>3 employees</dd></div><div><dt>Industry</dt><dd>Any</dd></div><div><dt>Region</dt><dd>Worldwide</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Paid</dt><dd>$8 to $10 per hour of approved video</dd></div><div><dt>Sign-up</dt><dd>Personal email accepted</dd></div></dl></div>
-              <div class="biz-card"><h3>Defunct Company Data Partnership</h3>
-                <p>Data from companies that are no longer operating.</p>
-                <dl class="sfacts"><div><dt>Open to</dt><dd>Winding down or defunct</dd></div><div><dt>Size</dt><dd>30 or more employees at peak</dd></div><div><dt>Industry</dt><dd>Any</dd></div><div><dt>Countries</dt><dd>US, UK, Canada, India, Australia, Singapore, Ireland, Netherlands, Germany, France</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Paid</dt><dd>$100K to $3M+</dd></div><div><dt>Sign-up</dt><dd>Work email</dd></div></dl></div>
-            </div>
+            <p class="pg-intro">Each programme buys a different kind of data and has its own requirements. A company can register for the one that fits what it holds.</p>
+            <ol class="pg-list">
+              <li class="pg">
+                <div class="pg-top"><div class="pg-name"><h3>Enterprise Data Partners</h3><p class="pg-open"><span class="pg-lab">Open to</span><span class="pg-pill">Active</span></p></div>
+                  <p class="pg-pay"><span class="pg-amt">$100K to $3M+</span><span class="pg-per">per approved data package</span></p></div>
+                <p class="pg-desc">Internal documentation from established companies: SOPs, knowledge bases, CRM metadata, project histories, QA processes and operational communications.</p>
+                <dl class="pg-spec"><div><dt>Size</dt><dd>30 or more employees</dd></div><div><dt>Industry</dt><dd>Any</dd></div><div><dt>Markets</dt><dd>US and Western markets</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Sign-up</dt><dd>Work email</dd></div></dl>
+                <button type="button" class="pg-pick" data-prog="Enterprise Data Partners">Register for this programme</button>
+              </li>
+              <li class="pg">
+                <div class="pg-top"><div class="pg-name"><h3>Defunct Company Data Partnership</h3><p class="pg-open"><span class="pg-lab">Open to</span><span class="pg-pill">Winding down</span><span class="pg-pill">Defunct</span></p></div>
+                  <p class="pg-pay"><span class="pg-amt">$100K to $3M+</span><span class="pg-per">per approved data package</span></p></div>
+                <p class="pg-desc">Data from companies that are no longer operating: the records, documents and files they left behind.</p>
+                <dl class="pg-spec"><div><dt>Size</dt><dd>30 or more employees at peak</dd></div><div><dt>Industry</dt><dd>Any</dd></div><div><dt>Countries</dt><dd>US, UK, Canada, India, Australia, Singapore, Ireland, Netherlands, Germany, France</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Sign-up</dt><dd>Work email</dd></div></dl>
+                <button type="button" class="pg-pick" data-prog="Defunct Company Data Partnership">Register for this programme</button>
+              </li>
+              <li class="pg">
+                <div class="pg-top"><div class="pg-name"><h3>Design and Engineering Data License</h3><p class="pg-open"><span class="pg-lab">Open to</span><span class="pg-pill">Active</span><span class="pg-pill">Winding down</span><span class="pg-pill">Defunct</span></p></div>
+                  <p class="pg-pay"><span class="pg-amt">$20K to $1M+</span><span class="pg-per">per approved data package</span></p></div>
+                <p class="pg-desc">CAD, BIM and CAM files, drawings, specifications, bills of materials, shop and inspection records, PCB designs, firmware and controls code.</p>
+                <dl class="pg-spec"><div><dt>Size</dt><dd>Any</dd></div><div><dt>Industry</dt><dd>Manufacturing, industrial machinery, architecture, engineering, construction, electronics</dd></div><div><dt>Region</dt><dd>Worldwide, except sanctioned countries and China</dd></div><div><dt>Language</dt><dd>English preferred</dd></div><div><dt>Sign-up</dt><dd>Work email</dd></div></dl>
+                <button type="button" class="pg-pick" data-prog="Design and Engineering Data License">Register for this programme</button>
+              </li>
+              <li class="pg">
+                <div class="pg-top"><div class="pg-name"><h3>Codebase License</h3><p class="pg-open"><span class="pg-lab">Open to</span><span class="pg-pill">Active</span><span class="pg-pill">Winding down</span><span class="pg-pill">Defunct</span></p></div>
+                  <p class="pg-pay"><span class="pg-amt">$20K to $1M</span><span class="pg-per">per approved data package</span></p></div>
+                <p class="pg-desc">Codebases, gaming and non-gaming, with the supporting software development data: tickets, reviews, tests and release history.</p>
+                <dl class="pg-spec"><div><dt>Size</dt><dd>5 or more employees</dd></div><div><dt>Industry</dt><dd>Software companies and gaming studios</dd></div><div><dt>Region</dt><dd>North America</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Sign-up</dt><dd>Work email</dd></div></dl>
+                <button type="button" class="pg-pick" data-prog="Codebase License">Register for this programme</button>
+              </li>
+              <li class="pg">
+                <div class="pg-top"><div class="pg-name"><h3>Video Data Collection Partnership</h3><p class="pg-open"><span class="pg-lab">Open to</span><span class="pg-pill">Active</span></p></div>
+                  <p class="pg-pay"><span class="pg-amt">$8 to $10</span><span class="pg-per">per hour of approved video</span></p></div>
+                <p class="pg-desc">Ongoing video of employees doing their day-to-day work, used to train and evaluate AI.</p>
+                <dl class="pg-spec"><div><dt>Size</dt><dd>3 or more employees</dd></div><div><dt>Industry</dt><dd>Any</dd></div><div><dt>Region</dt><dd>Worldwide</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Sign-up</dt><dd>Personal email accepted</dd></div></dl>
+                <button type="button" class="pg-pick" data-prog="Video Data Collection Partnership">Register for this programme</button>
+              </li>
+            </ol>
             <p class="fine">Requirements and payments are micro1's own, read on its company portal on 17 December 2026. Payment is for data micro1 approves. micro1 can change these at any time, and its portal is the reference.</p></section>
           <section class="sec"><h2>How it works</h2>
             <ol class="steps">
@@ -2867,7 +2909,7 @@ function sendBiz(e) {
 }
 function start() {
   $("copyYear").textContent = new Date().getFullYear();
-  $("operator").textContent = OPERATOR; $("bizOperator").textContent = OPERATOR + (LEGAL.siren ? ", SIREN " + LEGAL.siren : ""); $("bizContact").textContent = CONTACT_EMAIL; $("bizForm").addEventListener("submit", sendBiz); $("pvContact").textContent = CONTACT_EMAIL;
+  $("operator").textContent = OPERATOR; $("bizOperator").textContent = OPERATOR + (LEGAL.siren ? ", SIREN " + LEGAL.siren : ""); $("bizContact").textContent = CONTACT_EMAIL; $("bizForm").addEventListener("submit", sendBiz); document.querySelectorAll(".pg-pick").forEach(b => b.addEventListener("click", () => { const sel = $("bizForm").elements.programme; sel.value = b.dataset.prog; $("enquire").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => $("bizForm").elements.name.focus({ preventScroll: true }), 400); })); $("pvContact").textContent = CONTACT_EMAIL;
   $("legalList").innerHTML = [OPERATOR + ", " + LEGAL.form, LEGAL.siren && "SIREN " + LEGAL.siren, LEGAL.address && "Registered office: " + LEGAL.address, LEGAL.capital && "Share capital: " + LEGAL.capital, LEGAL.director && "Publication director: " + LEGAL.director, "Contact: " + CONTACT_EMAIL, LEGAL.host && "Host: " + LEGAL.host].filter(Boolean).map(x => "<li>" + esc(x) + "</li>").join("");
   $("pvAlerts").textContent = SIGNUP_ENDPOINT ? "If you join the job alerts, or add your email when you tap Apply, we keep your email address, the field or role you had selected and the date. We use them only to send you new roles. An email added at Apply is remembered in your browser, and we pass it to micro1 in the link so its form is filled in for you." + (SIGNUP_PROCESSOR ? " They are stored with " + SIGNUP_PROCESSOR + "." : "") + " We keep them until you ask to be removed." : "Job alerts are not open yet, so no email addresses are collected.";
   $("pvStats").textContent = ANALYTICS_TOOL ? "We count visits and clicks on Apply with " + ANALYTICS_TOOL + ", to see which roles are useful. Umami sets no cookies and does not store your IP address. The counts are not tied to your name or email." : "This site does not count or track visits."; $("contact").textContent = CONTACT_EMAIL;
