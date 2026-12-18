@@ -574,6 +574,19 @@ body { overflow-x: clip; overscroll-behavior-x: none; max-width: 100%; }
 .agskip { display: block; text-align: center; margin: 12px 0 0; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
 .agbox .agfine { font-size: 12px; margin: 14px 0 0; }
 .agx { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border: 0; background: none; font-size: 24px; line-height: 1; color: var(--muted); cursor: pointer; border-radius: 8px; }
+
+/* Business page: black for the calls to action and key figures. */
+.biz { --lux: #000000; }
+.biz .biz-form .apply { background: var(--lux); color: #FFFFFF; border-radius: 999px; padding: 15px 28px; letter-spacing: .01em; transition: background .15s; }
+.biz .biz-form .apply:hover { background: #2A2A2A; }
+.biz .biz-form .apply:focus-visible { outline: 2px solid #B8975A; outline-offset: 3px; }
+.biz .st[aria-checked="true"] { background: var(--lux); border-color: var(--lux); }
+.biz .st:hover { border-color: var(--lux); }
+.biz .pg-pick { color: var(--lux); border-color: var(--lux); }
+.biz .pg-pick:hover, .biz .pg.is-on .pg-pick { background: var(--lux); border-color: var(--lux); color: #FFFFFF; }
+.biz .pg-amt, .biz .sumpay .amt { color: var(--lux); }
+.biz .pg-name h3, .biz .pg-count { color: var(--lux); }
+.biz .biz-form input:focus-visible, .biz .biz-form select:focus-visible { outline: 2px solid var(--lux); outline-offset: 1px; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org/", "@type": "JobPosting", "title": "CDI Specialist", "description": "<p>For US clinical documentation integrity specialists: review inpatient records and AI-written physician queries.<\/p><p>What you do:<\/p><ul><li>Review and annotate inpatient records to find incomplete, vague or conflicting physician documentation.<\/li><li>Write and check compliant, non-leading physician queries.<\/li><li>Review AI-written documentation reviews, queries and coding suggestions.<\/li><li>Judge whether documented diagnoses are backed by clinical indicators.<\/li><\/ul><p>What you need:<\/p><ul><li>Based in the US, with an active RN licence or equivalent clinical background.<\/li><li>Active CCDS or CDIP certification.<\/li><li>3+ years of inpatient CDI experience, including physician queries.<\/li><li>Strong knowledge of ICD-10-CM, MS-DRG, CC/MCC capture and SOI/ROM.<\/li><\/ul><p>Good to know:<\/p><ul><li>No AI experience needed.<\/li><li>The application is a short AI interview, with no other assessment.<\/li><\/ul>", "datePosted": "2026-12-15", "validThrough": "2026-12-31", "employmentType": "CONTRACTOR", "hiringOrganization": {"@type": "Organization", "name": "micro1", "sameAs": "https://www.micro1.ai"}, "jobLocationType": "TELECOMMUTE", "applicantLocationRequirements": [{"@type": "Country", "name": "USA"}], "directApply": false, "baseSalary": {"@type": "MonetaryAmount", "currency": "USD", "value": {"@type": "QuantitativeValue", "minValue": 50, "maxValue": 70, "unitText": "HOUR"}}}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="afba6a1b-452e-453f-9350-a9ff25c06b3d"></script>

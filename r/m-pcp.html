@@ -574,6 +574,19 @@ body { overflow-x: clip; overscroll-behavior-x: none; max-width: 100%; }
 .agskip { display: block; text-align: center; margin: 12px 0 0; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
 .agbox .agfine { font-size: 12px; margin: 14px 0 0; }
 .agx { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border: 0; background: none; font-size: 24px; line-height: 1; color: var(--muted); cursor: pointer; border-radius: 8px; }
+
+/* Business page: black for the calls to action and key figures. */
+.biz { --lux: #000000; }
+.biz .biz-form .apply { background: var(--lux); color: #FFFFFF; border-radius: 999px; padding: 15px 28px; letter-spacing: .01em; transition: background .15s; }
+.biz .biz-form .apply:hover { background: #2A2A2A; }
+.biz .biz-form .apply:focus-visible { outline: 2px solid #B8975A; outline-offset: 3px; }
+.biz .st[aria-checked="true"] { background: var(--lux); border-color: var(--lux); }
+.biz .st:hover { border-color: var(--lux); }
+.biz .pg-pick { color: var(--lux); border-color: var(--lux); }
+.biz .pg-pick:hover, .biz .pg.is-on .pg-pick { background: var(--lux); border-color: var(--lux); color: #FFFFFF; }
+.biz .pg-amt, .biz .sumpay .amt { color: var(--lux); }
+.biz .pg-name h3, .biz .pg-count { color: var(--lux); }
+.biz .biz-form input:focus-visible, .biz .biz-form select:focus-visible { outline: 2px solid var(--lux); outline-offset: 1px; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org/", "@type": "JobPosting", "title": "Primary Care Physician", "description": "<p>For US primary care physicians: review AI-generated patient cases and clinical notes.<\/p><p>What you do:<\/p><ul><li>Review AI-generated primary care cases, assessments and treatment plans.<\/li><li>Judge the AI&#39;s history-taking, triage and differential diagnoses.<\/li><li>Give feedback on workup, medication, dosing, screening and guideline fit.<\/li><li>Flag unsafe advice and cases that need urgent escalation or referral.<\/li><\/ul><p>What you need:<\/p><ul><li>A US medical licence and current or recent outpatient primary care experience.<\/li><li>3+ years of hands-on clinical work with a general patient population.<\/li><li>Strong knowledge of preventive care, chronic disease management and US guidelines.<\/li><li>Clear written explanation of clinical reasoning.<\/li><\/ul><p>Good to know:<\/p><ul><li>Flexible hours, working asynchronously.<\/li><li>The application includes a short AI interview and no other assessment.<\/li><\/ul>", "datePosted": "2026-12-17", "validThrough": "2026-12-31", "employmentType": "CONTRACTOR", "hiringOrganization": {"@type": "Organization", "name": "micro1", "sameAs": "https://www.micro1.ai"}, "jobLocationType": "TELECOMMUTE", "applicantLocationRequirements": [{"@type": "Country", "name": "USA"}], "directApply": false, "baseSalary": {"@type": "MonetaryAmount", "currency": "USD", "value": {"@type": "QuantitativeValue", "minValue": 40, "maxValue": 80, "unitText": "HOUR"}}}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="afba6a1b-452e-453f-9350-a9ff25c06b3d"></script>
