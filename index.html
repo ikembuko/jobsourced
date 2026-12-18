@@ -639,17 +639,18 @@ body { overflow-x: clip; overscroll-behavior-x: none; max-width: 100%; }
       <a class="back" href="#roles">← JobSourced</a>
       <header class="rhero"><p class="meta"><span class="new">For companies</span><span class="cat">Data licensing</span></p>
         <h1>Licence your company's data for AI training</h1>
-        <p class="lede">AI labs pay companies for the documents, records and files built up over years of work. JobSourced introduces companies to micro1, a US data company that licenses this data. Companies that have closed can take part.</p></header>
+        <p class="lede">AI labs pay companies for the data built up in their work: documents, code, design files and video of work being done. JobSourced introduces companies to micro1, a US data company that runs five licensing programmes. Companies that are winding down or have closed can take part in three of them.</p></header>
       <div class="rgrid">
         <aside class="sum" id="enquire">
-          <p class="sumpay"><span class="amt">$100K to $3M+</span><span class="per">paid to the company by micro1, for approved data packages</span></p>
-          <dl class="sfacts"><div><dt>Buyer</dt><dd>micro1</dd></div><div><dt>Company size</dt><dd>30 or more employees</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Industry</dt><dd>Any</dd></div><div><dt>Cost to the company</dt><dd>None</dd></div></dl>
+          <p class="sumpay"><span class="amt">$20K to $3M+</span><span class="per">paid to the company by micro1 for approved data, depending on the programme. Video is paid per approved hour.</span></p>
+          <dl class="sfacts"><div><dt>Buyer</dt><dd>micro1</dd></div><div><dt>Programmes</dt><dd>5</dd></div><div><dt>Company size</dt><dd>From 3 employees, depending on the programme</dd></div><div><dt>Company status</dt><dd>Active, winding down or defunct</dd></div><div><dt>Cost to the company</dt><dd>None</dd></div></dl>
           <form class="biz-form" id="bizForm" novalidate>
             <label>Your name<input name="name" autocomplete="name" required></label>
             <label>Work email<input name="email" type="email" autocomplete="email" required></label>
             <label>Company<input name="company" autocomplete="organization" required></label>
             <label>Country<input name="country" autocomplete="country-name" required></label>
-            <label>Company status<select name="status" required><option value="">Choose one</option><option>Operating</option><option>Closing</option><option>Closed</option></select></label>
+            <label>Company status<select name="status" required><option value="">Choose one</option><option>Active</option><option>Winding down</option><option>Defunct</option></select></label>
+            <label>Programme<select name="programme" required><option value="">Choose one</option><option>Enterprise Data Partners</option><option>Codebase License</option><option>Design and Engineering Data License</option><option>Video Data Collection Partnership</option><option>Defunct Company Data Partnership</option><option>Not sure yet</option></select></label>
             <label class="check"><input type="checkbox" name="ok" required><span>I am authorised to act for this company, and JobSourced may contact me about it.</span></label>
             <button class="apply" type="submit">Continue to micro1</button>
             <p role="status" id="bizMsg"></p>
@@ -658,16 +659,25 @@ body { overflow-x: clip; overscroll-behavior-x: none; max-width: 100%; }
           <p class="fine">We keep these details to follow up with you. <a href="#privacy">Privacy</a>. Questions first? Write to <span class="contact" id="bizContact"></span></p>
         </aside>
         <div class="rmain">
-          <section class="sec"><h2>Two programmes micro1 runs</h2>
+          <section class="sec"><h2>Five programmes micro1 runs</h2>
             <div class="biz-cards">
-              <div class="biz-card"><h3>Operating companies</h3>
-                <p>micro1 licenses existing business documentation and operational datasets.</p>
-                <dl class="sfacts"><div><dt>Size</dt><dd>30 or more employees</dd></div><div><dt>Markets</dt><dd>US and Western</dd></div><div><dt>Compensation</dt><dd>$100K to $3M+</dd></div></dl></div>
-              <div class="biz-card"><h3>Companies that have closed</h3>
-                <p>micro1 acquires data from companies that are no longer operating.</p>
-                <dl class="sfacts"><div><dt>Size</dt><dd>30 or more at peak</dd></div><div><dt>Countries</dt><dd>A set list</dd></div><div><dt>Compensation</dt><dd>$100K to $3M+</dd></div></dl></div>
+              <div class="biz-card"><h3>Enterprise Data Partners</h3>
+                <p>Internal documentation from established companies: SOPs, knowledge bases, CRM metadata, project histories, QA processes and operational communications.</p>
+                <dl class="sfacts"><div><dt>Open to</dt><dd>Active companies</dd></div><div><dt>Size</dt><dd>30 or more employees</dd></div><div><dt>Industry</dt><dd>Any</dd></div><div><dt>Markets</dt><dd>US and Western markets</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Paid</dt><dd>$100K to $3M+</dd></div><div><dt>Sign-up</dt><dd>Work email</dd></div></dl></div>
+              <div class="biz-card"><h3>Codebase License</h3>
+                <p>Codebases, gaming and non-gaming, with the supporting software development data.</p>
+                <dl class="sfacts"><div><dt>Open to</dt><dd>Active, winding down or defunct</dd></div><div><dt>Size</dt><dd>5 or more employees</dd></div><div><dt>Industry</dt><dd>Software companies and gaming studios</dd></div><div><dt>Region</dt><dd>North America</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Paid</dt><dd>$20K to $1M</dd></div><div><dt>Sign-up</dt><dd>Work email</dd></div></dl></div>
+              <div class="biz-card"><h3>Design and Engineering Data License</h3>
+                <p>CAD, BIM and CAM files, drawings, specifications, bills of materials, shop and inspection records, PCB designs, firmware and controls code.</p>
+                <dl class="sfacts"><div><dt>Open to</dt><dd>Active, winding down or defunct</dd></div><div><dt>Size</dt><dd>Any</dd></div><div><dt>Industry</dt><dd>Manufacturing, industrial machinery, architecture, engineering, construction, electronics</dd></div><div><dt>Region</dt><dd>Worldwide, except sanctioned countries and China</dd></div><div><dt>Language</dt><dd>English preferred</dd></div><div><dt>Paid</dt><dd>$20K to $1M+</dd></div><div><dt>Sign-up</dt><dd>Work email</dd></div></dl></div>
+              <div class="biz-card"><h3>Video Data Collection Partnership</h3>
+                <p>Ongoing video of employees doing their day-to-day work, used to train and evaluate AI.</p>
+                <dl class="sfacts"><div><dt>Open to</dt><dd>Active companies</dd></div><div><dt>Size</dt><dd>3 employees</dd></div><div><dt>Industry</dt><dd>Any</dd></div><div><dt>Region</dt><dd>Worldwide</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Paid</dt><dd>$8 to $10 per hour of approved video</dd></div><div><dt>Sign-up</dt><dd>Personal email accepted</dd></div></dl></div>
+              <div class="biz-card"><h3>Defunct Company Data Partnership</h3>
+                <p>Data from companies that are no longer operating.</p>
+                <dl class="sfacts"><div><dt>Open to</dt><dd>Winding down or defunct</dd></div><div><dt>Size</dt><dd>30 or more employees at peak</dd></div><div><dt>Industry</dt><dd>Any</dd></div><div><dt>Countries</dt><dd>US, UK, Canada, India, Australia, Singapore, Ireland, Netherlands, Germany, France</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Paid</dt><dd>$100K to $3M+</dd></div><div><dt>Sign-up</dt><dd>Work email</dd></div></dl></div>
             </div>
-            <p class="fine">Requirements and compensation are micro1's own, read on its site on 15 December 2026. Compensation is for approved data packages. micro1 can change these, and its page is the reference. It runs other programmes as well.</p></section>
+            <p class="fine">Requirements and payments are micro1's own, read on its company portal on 17 December 2026. Payment is for data micro1 approves. micro1 can change these at any time, and its portal is the reference.</p></section>
           <section class="sec"><h2>How it works</h2>
             <ol class="steps">
               <li><div><strong>Fill in the form on this page</strong><p>We save your contact details, and micro1's company registration opens.</p></div></li>
@@ -677,7 +687,7 @@ body { overflow-x: clip; overscroll-behavior-x: none; max-width: 100%; }
               <li><div><strong>micro1 pays the company</strong><p>Payment comes from micro1, not from JobSourced. micro1 gives no fixed timeframe from application to completion.</p></div></li>
             </ol></section>
           <section class="sec"><h2>If the company has closed or is closing</h2>
-            <p>Registration should be done by whoever now controls the company's records: a former owner or director, or the liquidator or insolvency practitioner. micro1 will ask for confirmation that the company holds the data and has the right to license it.</p></section>
+            <p>Three programmes are open to these companies: the Defunct Company Data Partnership, the Codebase License, and the Design and Engineering Data License. Registration should be done by whoever now controls the company's records: a former owner or director, or the liquidator or insolvency practitioner. micro1 will ask for confirmation that the company holds the data and has the right to license it.</p></section>
           <section class="sec"><h2>What JobSourced does, and what it does not</h2>
             <p>JobSourced is an independent referrer. It is not part of micro1 and does not act as its agent, partner or representative. It cannot promise that micro1 will accept a company or what micro1 will pay. micro1 decides, contracts and pays.</p>
             <p>If a company we introduce completes a partnership, micro1 pays JobSourced a referral fee. This costs the company nothing and is not taken from its payment.</p>
@@ -2846,11 +2856,11 @@ const COMPANY_REF_URL = "https://company.micro1.ai/register/?referralCode=bd3148
 function sendBiz(e) {
   e.preventDefault();
   const f = e.target, v = n => (f.elements[n].value || "").trim(), say = t => { $("bizMsg").textContent = t; };
-  if (!v("name") || !v("company") || !v("country") || !v("status")) return say("Fill in your name, company, country and company status.");
+  if (!v("name") || !v("company") || !v("country") || !v("status") || !v("programme")) return say("Fill in your name, company, country, company status and programme.");
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) return say("Enter a valid email address.");
   if (!f.elements.ok.checked) return say("Tick the box to confirm you are authorised to act for the company.");
   if (SIGNUP_ENDPOINT) { try { fetch(SIGNUP_ENDPOINT, { method: "POST", keepalive: true, headers: { Accept: "application/json" },
-    body: new URLSearchParams({ email: v("email"), field: ["Business", v("company"), v("name"), v("country"), v("status")].join(" | "), date: new Date().toISOString() }) }).catch(function () {}); } catch (x) {} }
+    body: new URLSearchParams({ email: v("email"), field: ["Business", v("company"), v("name"), v("country"), v("status"), v("programme")].join(" | "), date: new Date().toISOString() }) }).catch(function () {}); } catch (x) {} }
   track("Business register", "");
   const w = window.open(COMPANY_REF_URL, "_blank", "noopener");
   $("bizMsg").innerHTML = (w === null ? "Your browser blocked the new tab. " : "micro1's registration opened in a new tab. ") + '<a href="' + COMPANY_REF_URL.replace(/&/g, "&amp;") + '" target="_blank" rel="noopener sponsored">Open micro1\'s registration</a>';
