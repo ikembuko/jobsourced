@@ -627,6 +627,12 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
 .biz .pg-faq:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
 
 .biz .pg-lbl { display: block; font-size: 12px; font-weight: 600; color: #7A6A44; margin-bottom: 4px; }
+
+.biz .pg-key { margin: 16px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px 28px; font-weight: 400; }
+.biz .pg-key div { display: flex; flex-direction: column; gap: 2px; }
+.biz .pg-key dt { font-size: 12px; color: var(--muted); }
+.biz .pg-key dd { margin: 0; font-size: 14px; font-weight: 600; color: #000; line-height: 1.4; }
+@media (max-width: 760px) { .biz .pg-key { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="afba6a1b-452e-453f-9350-a9ff25c06b3d"></script>
 </head>
@@ -762,35 +768,35 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
                 <div class="pg-top"><div class="pg-name"><h3>Enterprise Data Partners</h3></div>
                   <p class="pg-pay"><span class="pg-lbl">Paid to your company</span><span class="pg-amt">$100K to $3M+</span><span class="pg-per">per approved data package</span></p></div>
                 <p class="pg-desc">Internal documentation from established companies: SOPs, knowledge bases, CRM metadata, project histories, QA processes and operational communications.</p>
-                <p class="pg-key">30+ employees, US and Western markets</p>
+                <dl class="pg-key"><div><dt>Company size</dt><dd>30+ employees</dd></div><div><dt>Location</dt><dd>US and Western markets</dd></div></dl>
                 <div class="pg-acts"><button type="button" class="pg-pick" data-prog="Enterprise Data Partners">Choose this programme</button><button type="button" class="pg-faq">Questions companies ask</button></div>
               </li>
               <li class="pg" data-st="winding defunct">
                 <div class="pg-top"><div class="pg-name"><h3>Defunct Company Data Partnership</h3></div>
                   <p class="pg-pay"><span class="pg-lbl">Paid to your company</span><span class="pg-amt">$100K to $3M+</span><span class="pg-per">per approved data package</span></p></div>
                 <p class="pg-desc">Data from companies that are no longer operating: the records, documents and files they left behind.</p>
-                <p class="pg-key">30+ employees at peak, in 10 eligible countries</p>
+                <dl class="pg-key"><div><dt>Company size</dt><dd>30+ employees at peak</dd></div><div><dt>Location</dt><dd>US, UK, Canada, India, Australia, Singapore, Ireland, Netherlands, Germany, France</dd></div></dl>
                 <div class="pg-acts"><button type="button" class="pg-pick" data-prog="Defunct Company Data Partnership">Choose this programme</button><button type="button" class="pg-faq">Questions companies ask</button></div>
               </li>
               <li class="pg" data-st="active winding defunct">
                 <div class="pg-top"><div class="pg-name"><h3>Design and Engineering Data License</h3></div>
                   <p class="pg-pay"><span class="pg-lbl">Paid to your company</span><span class="pg-amt">$20K to $1M+</span><span class="pg-per">per approved data package</span></p></div>
                 <p class="pg-desc">CAD, BIM and CAM files, drawings, specifications, bills of materials, shop and inspection records, PCB designs, firmware and controls code.</p>
-                <p class="pg-key">Any company size, worldwide except sanctioned countries and China</p>
+                <dl class="pg-key"><div><dt>Company size</dt><dd>Any size</dd></div><div><dt>Location</dt><dd>Worldwide, except sanctioned countries and China</dd></div></dl>
                 <div class="pg-acts"><button type="button" class="pg-pick" data-prog="Design and Engineering Data License">Choose this programme</button><button type="button" class="pg-faq">Questions companies ask</button></div>
               </li>
               <li class="pg" data-st="active winding defunct">
                 <div class="pg-top"><div class="pg-name"><h3>Codebase License</h3></div>
                   <p class="pg-pay"><span class="pg-lbl">Paid to your company</span><span class="pg-amt">$20K to $1M</span><span class="pg-per">per approved data package</span></p></div>
                 <p class="pg-desc">Codebases, gaming and non-gaming, with the supporting software development (SDLC) data.</p>
-                <p class="pg-key">5+ employees, North America</p>
+                <dl class="pg-key"><div><dt>Company size</dt><dd>5+ employees</dd></div><div><dt>Location</dt><dd>North America</dd></div></dl>
                 <div class="pg-acts"><button type="button" class="pg-pick" data-prog="Codebase License">Choose this programme</button><button type="button" class="pg-faq">Questions companies ask</button></div>
               </li>
               <li class="pg" data-st="active">
                 <div class="pg-top"><div class="pg-name"><h3>Video Data Collection Partnership</h3></div>
                   <p class="pg-pay"><span class="pg-lbl">Paid to your company</span><span class="pg-amt">$8 to $10</span><span class="pg-per">per hour of approved video</span></p></div>
                 <p class="pg-desc">Ongoing video of employees doing their day-to-day work, used to train and evaluate AI.</p>
-                <p class="pg-key">3+ employees, worldwide</p>
+                <dl class="pg-key"><div><dt>Company size</dt><dd>3+ employees</dd></div><div><dt>Location</dt><dd>Worldwide</dd></div></dl>
                 <div class="pg-acts"><button type="button" class="pg-pick" data-prog="Video Data Collection Partnership">Choose this programme</button><button type="button" class="pg-faq">Questions companies ask</button></div>
               </li>
             </ol>
