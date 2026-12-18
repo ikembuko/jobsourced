@@ -595,6 +595,8 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
 .biz.rp > .back { color: rgba(255, 255, 255, 0.64); }
 .biz.rp > .back:hover { color: #FFFFFF; }
 .biz.rp .rhero .cat { color: #D9BF8C; }
+.biz.rp .rhero .bz-proof { margin-top: 14px; padding-left: 12px; border-left: 2px solid #D9BF8C; color: #E8E2D4; font-size: 14px; line-height: 1.5; max-width: 560px; }
+.biz .steps > li::before { color: #B8975A; }
 .biz.rp .rhero .lede { color: rgba(255, 255, 255, 0.72); }
 .biz .sum-name { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 15px; color: #000; }
 .biz .sum-data { margin: 0; font-size: 14px; line-height: 1.5; color: #3C4842; padding: 12px 14px; background: #FAF8F2; border: 1px solid #EEEAE0; border-radius: 10px; }
@@ -739,11 +741,12 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
       <a class="back" href="#roles">← JobSourced</a>
       <header class="rhero"><p class="meta"><span class="new">For companies</span><span class="cat">Data licensing</span></p>
         <h1>Get paid for your company's data</h1>
-        <p class="lede">micro1, a US AI data company, pays companies $20K to $3M+ to license the data they already hold, such as documents, code and design files, to train AI. Open to active companies and to those that have closed.</p></header>
+        <p class="lede">micro1, a US AI data company, pays companies $20K to $3M+ to license the data they already hold, such as documents, code and design files, to train AI. Open to active companies and to those that have closed.</p>
+        <p class="bz-proof">In October 2026 micro1 committed $1 billion over 12 months to licensing company data. It costs the company nothing to register.</p></header>
       <div class="rgrid">
         <aside class="sum" id="enquire">
           <p class="sum-name" id="sumName">4 programmes for active companies</p>
-          <p class="sumpay"><span class="amt" id="sumAmt">$8/hour to $3M+</span><span class="per" id="sumPer">paid to your company by micro1, depending on the programme</span></p>
+          <p class="sumpay"><span class="amt" id="sumAmt">$20K to $3M+</span><span class="per" id="sumPer">paid to your company by micro1, depending on the programme</span></p>
           <p class="sum-data" id="sumData" hidden></p>
           <div class="sum-req" id="sumReq" hidden></div>
           <dl class="sfacts" id="sumFacts"></dl>
@@ -3004,7 +3007,7 @@ const BIZ_INFO = {
   "Video Data Collection Partnership": { amt: "$8 to $10", per: "per hour of approved video", data: "Ongoing video of employees doing their day-to-day work.", req: ["At least 3 employees available a few hours a week", "iPhone 12 or newer, Google Pixel 6 or newer, or Samsung Galaxy S22 or newer"], f: [["Industry", "Any"], ["Language", "English"], ["Sign-up", "Personal email accepted"]] }
 };
 const BIZ_ST = {
-  active: { name: "4 programmes for active companies", amt: "$8/hour to $3M+", size: "Depends on the programme" },
+  active: { name: "4 programmes for active companies", amt: "$20K to $3M+", size: "Depends on the programme" },
   winding: { name: "3 programmes for companies winding down", amt: "$20K to $3M+", size: "Depends on the programme" },
   defunct: { name: "3 programmes for defunct companies", amt: "$20K to $3M+", size: "Depends on the programme" }
 };
