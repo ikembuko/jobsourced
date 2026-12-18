@@ -2982,7 +2982,7 @@ function bizStatus(st) {
   bizSt = st; bizMark();
 }
 function bizMark() { const v = $("bizForm").elements.programme.value; document.querySelectorAll(".pg").forEach(c => { const b = c.querySelector(".pg-pick"), on = b.dataset.prog === v; c.classList.toggle("is-on", on); b.textContent = on ? "Selected" : "Choose this programme"; b.setAttribute("aria-pressed", on); });  bizPanel(); }
-function bizUrl(prog) { const id = BIZ_OPP[prog], u = COMPANY_REF_URL.replace("/register/?", "/get-started?"); return id ? u + "&opportunity=" + id + (bizSt === "active" ? "#:~:text=" + encodeURIComponent(prog) : "") : u; }
+function bizUrl(prog) { const id = BIZ_OPP[prog], u = COMPANY_REF_URL.replace("/register/?", "/get-started?"); return id ? u + "&opportunity=" + id : u; }
 function sendBiz(e) {
   e.preventDefault();
   const f = e.target, v = n => (f.elements[n].value || "").trim(), say = t => { $("bizMsg").textContent = t; };
