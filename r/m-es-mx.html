@@ -214,6 +214,9 @@ h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(32px, 
 .pg-spec dd { margin: 0; font-weight: 600; font-size: 14px; }
 .pg-pick { margin-top: 18px; font: inherit; font-weight: 600; font-size: 14px; color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
 .pg-pick:hover { background: var(--accent); color: var(--on-accent); }
+.pg.is-on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 12px 32px -20px rgba(19,32,27,.28); }
+.pg.is-on .pg-pick { background: var(--accent); color: var(--on-accent); }
+.pg.is-on .pg-pick::before { content: "\2713  "; }
 .pg-pick:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 760px) { .pg { padding: 20px 18px 18px; } .pg-top { flex-direction: column; gap: 12px; } .pg-pay { text-align: left; } .pg-spec { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .biz-cards { grid-template-columns: minmax(0, 1fr); } .biz .rmain { padding: 4px 18px 12px; } }

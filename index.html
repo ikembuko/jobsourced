@@ -213,6 +213,9 @@ h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(32px, 
 .pg-spec dd { margin: 0; font-weight: 600; font-size: 14px; }
 .pg-pick { margin-top: 18px; font: inherit; font-weight: 600; font-size: 14px; color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
 .pg-pick:hover { background: var(--accent); color: var(--on-accent); }
+.pg.is-on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 12px 32px -20px rgba(19,32,27,.28); }
+.pg.is-on .pg-pick { background: var(--accent); color: var(--on-accent); }
+.pg.is-on .pg-pick::before { content: "\2713  "; }
 .pg-pick:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 760px) { .pg { padding: 20px 18px 18px; } .pg-top { flex-direction: column; gap: 12px; } .pg-pay { text-align: left; } .pg-spec { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .biz-cards { grid-template-columns: minmax(0, 1fr); } .biz .rmain { padding: 4px 18px 12px; } }
@@ -685,35 +688,35 @@ body { overflow-x: clip; overscroll-behavior-x: none; max-width: 100%; }
                   <p class="pg-pay"><span class="pg-amt">$100K to $3M+</span><span class="pg-per">per approved data package</span></p></div>
                 <p class="pg-desc">Internal documentation from established companies: SOPs, knowledge bases, CRM metadata, project histories, QA processes and operational communications.</p>
                 <dl class="pg-spec"><div><dt>Size</dt><dd>30 or more employees</dd></div><div><dt>Industry</dt><dd>Any</dd></div><div><dt>Markets</dt><dd>US and Western markets</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Sign-up</dt><dd>Work email</dd></div></dl>
-                <button type="button" class="pg-pick" data-prog="Enterprise Data Partners">Register interest</button>
+                <button type="button" class="pg-pick" data-prog="Enterprise Data Partners">Choose this programme</button>
               </li>
               <li class="pg">
                 <div class="pg-top"><div class="pg-name"><h3>Defunct Company Data Partnership</h3><p class="pg-open"><span class="pg-lab">Open to</span><span class="pg-pill">Winding down</span><span class="pg-pill">Defunct</span></p></div>
                   <p class="pg-pay"><span class="pg-amt">$100K to $3M+</span><span class="pg-per">per approved data package</span></p></div>
                 <p class="pg-desc">Data from companies that are no longer operating: the records, documents and files they left behind.</p>
                 <dl class="pg-spec"><div><dt>Size</dt><dd>30 or more employees at peak</dd></div><div><dt>Industry</dt><dd>Any</dd></div><div><dt>Countries</dt><dd>US, UK, Canada, India, Australia, Singapore, Ireland, Netherlands, Germany, France</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Sign-up</dt><dd>Work email</dd></div></dl>
-                <button type="button" class="pg-pick" data-prog="Defunct Company Data Partnership">Register interest</button>
+                <button type="button" class="pg-pick" data-prog="Defunct Company Data Partnership">Choose this programme</button>
               </li>
               <li class="pg">
                 <div class="pg-top"><div class="pg-name"><h3>Design and Engineering Data License</h3><p class="pg-open"><span class="pg-lab">Open to</span><span class="pg-pill">Active</span><span class="pg-pill">Winding down</span><span class="pg-pill">Defunct</span></p></div>
                   <p class="pg-pay"><span class="pg-amt">$20K to $1M+</span><span class="pg-per">per approved data package</span></p></div>
                 <p class="pg-desc">CAD, BIM and CAM files, drawings, specifications, bills of materials, shop and inspection records, PCB designs, firmware and controls code.</p>
                 <dl class="pg-spec"><div><dt>Size</dt><dd>Any</dd></div><div><dt>Industry</dt><dd>Manufacturing, industrial machinery, architecture, engineering, construction, electronics</dd></div><div><dt>Region</dt><dd>Worldwide, except sanctioned countries and China</dd></div><div><dt>Language</dt><dd>English preferred</dd></div><div><dt>Sign-up</dt><dd>Work email</dd></div></dl>
-                <button type="button" class="pg-pick" data-prog="Design and Engineering Data License">Register interest</button>
+                <button type="button" class="pg-pick" data-prog="Design and Engineering Data License">Choose this programme</button>
               </li>
               <li class="pg">
                 <div class="pg-top"><div class="pg-name"><h3>Codebase License</h3><p class="pg-open"><span class="pg-lab">Open to</span><span class="pg-pill">Active</span><span class="pg-pill">Winding down</span><span class="pg-pill">Defunct</span></p></div>
                   <p class="pg-pay"><span class="pg-amt">$20K to $1M</span><span class="pg-per">per approved data package</span></p></div>
                 <p class="pg-desc">Codebases, gaming and non-gaming, with the supporting software development (SDLC) data.</p>
                 <dl class="pg-spec"><div><dt>Size</dt><dd>5 or more employees</dd></div><div><dt>Industry</dt><dd>Software companies and gaming studios</dd></div><div><dt>Region</dt><dd>North America</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Sign-up</dt><dd>Work email</dd></div></dl>
-                <button type="button" class="pg-pick" data-prog="Codebase License">Register interest</button>
+                <button type="button" class="pg-pick" data-prog="Codebase License">Choose this programme</button>
               </li>
               <li class="pg">
                 <div class="pg-top"><div class="pg-name"><h3>Video Data Collection Partnership</h3><p class="pg-open"><span class="pg-lab">Open to</span><span class="pg-pill">Active</span></p></div>
                   <p class="pg-pay"><span class="pg-amt">$8 to $10</span><span class="pg-per">per hour of approved video</span></p></div>
                 <p class="pg-desc">Ongoing video of employees doing their day-to-day work, used to train and evaluate AI.</p>
                 <dl class="pg-spec"><div><dt>Size</dt><dd>3 or more employees</dd></div><div><dt>Industry</dt><dd>Any</dd></div><div><dt>Region</dt><dd>Worldwide</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Sign-up</dt><dd>Personal email accepted</dd></div></dl>
-                <button type="button" class="pg-pick" data-prog="Video Data Collection Partnership">Register interest</button>
+                <button type="button" class="pg-pick" data-prog="Video Data Collection Partnership">Choose this programme</button>
               </li>
             </ol>
             <p class="fine">Requirements and payments are micro1's own, read on its company portal on 17 December 2026. Payment is for data micro1 approves. micro1 can change these at any time, and its portal is the reference.</p></section>
@@ -2893,6 +2896,7 @@ function route() {
 // Business page: saves the contact to the sign-up table, then opens micro1's company registration through the referral link.
 const COMPANY_REF_URL = "https://company.micro1.ai/register/?referralCode=bd314886-7a73-44e0-b64e-34806669bdc5&utm_source=referral&utm_medium=share&utm_campaign=job_referral";
 const BIZ_OPP = { "Enterprise Data Partners": "410d388e-d3d9-40e2-9079-c43a79d6b9cf", "Defunct Company Data Partnership": "395bf7c1-9601-446a-8f78-058722bf55e6", "Design and Engineering Data License": "01a27079-e0c1-77b3-9228-62196bd92ba2", "Codebase License": "01a25bd6-3b40-709f-8e48-69005b6aac4c", "Video Data Collection Partnership": "c8d312f9-a368-48d2-9990-05c689b4009e" };
+function bizMark() { const v = $("bizForm").elements.programme.value; document.querySelectorAll(".pg").forEach(c => { const b = c.querySelector(".pg-pick"), on = b.dataset.prog === v; c.classList.toggle("is-on", on); b.textContent = on ? "Selected" : "Choose this programme"; b.setAttribute("aria-pressed", on); }); }
 function bizUrl(prog) { const id = BIZ_OPP[prog]; return id ? COMPANY_REF_URL.replace("/register/?", "/register?") + "&opportunity=" + id : COMPANY_REF_URL; }
 function sendBiz(e) {
   e.preventDefault();
@@ -2911,7 +2915,7 @@ function sendBiz(e) {
 }
 function start() {
   $("copyYear").textContent = new Date().getFullYear();
-  $("operator").textContent = OPERATOR; $("bizOperator").textContent = OPERATOR + (LEGAL.siren ? ", SIREN " + LEGAL.siren : ""); $("bizContact").textContent = CONTACT_EMAIL; $("bizForm").addEventListener("submit", sendBiz); document.querySelectorAll(".pg-pick").forEach(b => b.addEventListener("click", () => { const sel = $("bizForm").elements.programme; sel.value = b.dataset.prog; $("bizMsg").textContent = ""; $("enquire").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => $("bizForm").elements.email.focus({ preventScroll: true }), 400); })); $("pvContact").textContent = CONTACT_EMAIL;
+  $("operator").textContent = OPERATOR; $("bizOperator").textContent = OPERATOR + (LEGAL.siren ? ", SIREN " + LEGAL.siren : ""); $("bizContact").textContent = CONTACT_EMAIL; $("bizForm").addEventListener("submit", sendBiz); $("bizForm").elements.programme.addEventListener("change", bizMark); document.querySelectorAll(".pg-pick").forEach(b => b.addEventListener("click", () => { const sel = $("bizForm").elements.programme; sel.value = b.dataset.prog; bizMark(); $("bizMsg").textContent = ""; $("enquire").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => $("bizForm").elements.email.focus({ preventScroll: true }), 400); })); $("pvContact").textContent = CONTACT_EMAIL;
   $("legalList").innerHTML = [OPERATOR + ", " + LEGAL.form, LEGAL.siren && "SIREN " + LEGAL.siren, LEGAL.address && "Registered office: " + LEGAL.address, LEGAL.capital && "Share capital: " + LEGAL.capital, LEGAL.director && "Publication director: " + LEGAL.director, "Contact: " + CONTACT_EMAIL, LEGAL.host && "Host: " + LEGAL.host].filter(Boolean).map(x => "<li>" + esc(x) + "</li>").join("");
   $("pvAlerts").textContent = SIGNUP_ENDPOINT ? "If you join the job alerts, or add your email when you tap Apply, we keep your email address, the field or role you had selected and the date. We use them only to send you new roles. An email added at Apply is remembered in your browser, and we pass it to micro1 in the link so its form is filled in for you." + (SIGNUP_PROCESSOR ? " They are stored with " + SIGNUP_PROCESSOR + "." : "") + " We keep them until you ask to be removed." : "Job alerts are not open yet, so no email addresses are collected.";
   $("pvStats").textContent = ANALYTICS_TOOL ? "We count visits and clicks on Apply with " + ANALYTICS_TOOL + ", to see which roles are useful. Umami sets no cookies and does not store your IP address. The counts are not tied to your name or email." : "This site does not count or track visits."; $("contact").textContent = CONTACT_EMAIL;
