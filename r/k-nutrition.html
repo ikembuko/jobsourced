@@ -698,16 +698,17 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
 
 .lead .fresh { display: none; }
 .lead { grid-template-columns: minmax(0, 1fr); }
-/* Field filter: a quiet response to the press */
-.chip { transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
-@keyframes chipOn { from { transform: scale(0.97); background-color: var(--surface); color: var(--ink); border-color: var(--line); } }
-.chip.pop { animation: chipOn .24s ease-out; }
-@keyframes gridIn { from { opacity: 0; transform: translateY(6px); } }
-#grid.swap > li { animation: gridIn .3s ease-out both; }
+/* Field filter: the chip eases to its new state; the cards cross-fade */
+.chip { transition: background-color .28s cubic-bezier(.2,.7,.2,1), border-color .28s cubic-bezier(.2,.7,.2,1), color .28s cubic-bezier(.2,.7,.2,1); }
+.chip svg, .chip .n { transition: color .28s cubic-bezier(.2,.7,.2,1), opacity .28s; }
+#grid { transition: opacity .14s ease-out; }
+#grid.out { opacity: 0; }
+@keyframes gridIn { from { opacity: 0; transform: translateY(4px); } }
+#grid.swap > li { animation: gridIn .38s cubic-bezier(.2,.7,.2,1) both; }
 #grid.swap > li:nth-child(2) { animation-delay: .03s; }
 #grid.swap > li:nth-child(3) { animation-delay: .06s; }
-#grid.swap > li:nth-child(n+4) { animation-delay: .09s; }
-@media (prefers-reduced-motion: reduce) { .chip.pop, #grid.swap > li { animation: none; } }
+#grid.swap > li:nth-child(n+4) { animation-delay: .08s; }
+@media (prefers-reduced-motion: reduce) { .chip, #grid { transition: none; } #grid.swap > li { animation: none; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org/", "@type": "JobPosting", "title": "Nutrition and Dietary Habits Annotator", "description": "<p>US registered dietitians review, write and annotate AI content on nutrition and diet.<\/p><p>What you do:<\/p><ul><li>Review AI-generated answers on nutrition and dietary habits.<\/li><li>Judge them for accuracy and safety, and explain what should change.<\/li><li>Write and annotate nutrition content from your own practice.<\/li><\/ul><p>What you need:<\/p><ul><li>An RDN or RD credential from an accredited body.<\/li><li>2+ years of clinical or community nutrition counselling.<\/li><li>Based in the United States.<\/li><li>About 10 hours a week.<\/li><\/ul><p>Good to know:<\/p><ul><li>Short-term project for a leading AI lab.<\/li><\/ul>", "datePosted": "2026-12-10", "validThrough": "2026-12-31", "employmentType": "CONTRACTOR", "hiringOrganization": {"@type": "Organization", "name": "Mercor", "sameAs": "https://mercor.com"}, "jobLocationType": "TELECOMMUTE", "applicantLocationRequirements": [{"@type": "Country", "name": "USA"}], "directApply": false, "baseSalary": {"@type": "MonetaryAmount", "currency": "USD", "value": {"@type": "QuantitativeValue", "minValue": 70, "maxValue": 70, "unitText": "HOUR"}}}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="afba6a1b-452e-453f-9350-a9ff25c06b3d"></script>

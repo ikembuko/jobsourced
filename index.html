@@ -698,16 +698,17 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
 
 .lead .fresh { display: none; }
 .lead { grid-template-columns: minmax(0, 1fr); }
-/* Field filter: a quiet response to the press */
-.chip { transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
-@keyframes chipOn { from { transform: scale(0.97); background-color: var(--surface); color: var(--ink); border-color: var(--line); } }
-.chip.pop { animation: chipOn .24s ease-out; }
-@keyframes gridIn { from { opacity: 0; transform: translateY(6px); } }
-#grid.swap > li { animation: gridIn .3s ease-out both; }
+/* Field filter: the chip eases to its new state; the cards cross-fade */
+.chip { transition: background-color .28s cubic-bezier(.2,.7,.2,1), border-color .28s cubic-bezier(.2,.7,.2,1), color .28s cubic-bezier(.2,.7,.2,1); }
+.chip svg, .chip .n { transition: color .28s cubic-bezier(.2,.7,.2,1), opacity .28s; }
+#grid { transition: opacity .14s ease-out; }
+#grid.out { opacity: 0; }
+@keyframes gridIn { from { opacity: 0; transform: translateY(4px); } }
+#grid.swap > li { animation: gridIn .38s cubic-bezier(.2,.7,.2,1) both; }
 #grid.swap > li:nth-child(2) { animation-delay: .03s; }
 #grid.swap > li:nth-child(3) { animation-delay: .06s; }
-#grid.swap > li:nth-child(n+4) { animation-delay: .09s; }
-@media (prefers-reduced-motion: reduce) { .chip.pop, #grid.swap > li { animation: none; } }
+#grid.swap > li:nth-child(n+4) { animation-delay: .08s; }
+@media (prefers-reduced-motion: reduce) { .chip, #grid { transition: none; } #grid.swap > li { animation: none; } }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="afba6a1b-452e-453f-9350-a9ff25c06b3d"></script>
 </head>
@@ -1649,7 +1650,13 @@ function renderChips() {
   const pool = JOBS.filter(j => matches(j, false, true));
   const present = new Set(JOBS.filter(isLive).map(j => j.f));
   const fields = FIELD_ORDER.filter(f => present.has(f)).concat([...present].filter(f => !FIELD_ORDER.includes(f)).sort());
-  $("chips").innerHTML = [["", "All fields", pool.length]].concat(fields.map(f => [f, f, pool.filter(j => j.f === f).length])).filter(([v, , n]) => !v || n > 0 || state.field === v).map(([v, label, n]) =>
+  const rows = [["", "All fields", pool.length]].concat(fields.map(f => [f, f, pool.filter(j => j.f === f).length])).filter(([v, , n]) => !v || n > 0 || state.field === v);
+  const box = $("chips"), cur = [...box.querySelectorAll(".chip")];
+  if (cur.length === rows.length && cur.every((c, i) => c.dataset.field === rows[i][0])) {
+    cur.forEach((c, i) => { c.setAttribute("aria-pressed", String(state.field === rows[i][0])); const n = c.querySelector(".n"); if (n.textContent !== String(rows[i][2])) n.textContent = rows[i][2]; });
+    return;
+  }
+  box.innerHTML = rows.map(([v, label, n]) =>
     '<button type="button" class="chip" data-field="' + esc(v) + '" aria-pressed="' + (state.field === v) + '">' + fieldIcon(v) + esc(label) + '<span class="n">' + n + "</span></button>").join("");
 }
 
@@ -3152,9 +3159,19 @@ function start() {
   $("q").addEventListener("input", e => { state.q = e.target.value.trim(); refresh(); });
   $("chips").addEventListener("click", e => {
     const b = e.target.closest(".chip"); if (!b) return;
-    state.field = b.dataset.field; save(); refresh();
-    const again = [...document.querySelectorAll(".chip")].find(c => c.dataset.field === state.field); if (again) { again.focus(); again.classList.add("pop"); }
-    const g = $("grid"); g.classList.remove("swap"); void g.offsetWidth; g.classList.add("swap");
+    if (b.dataset.field === state.field) return;
+    state.field = b.dataset.field; save();
+    const g = $("grid"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const swap = () => {
+      refresh();
+      const again = [...document.querySelectorAll(".chip")].find(c => c.dataset.field === state.field); if (again) again.focus();
+      g.classList.remove("out"); g.classList.remove("swap"); void g.offsetWidth; g.classList.add("swap");
+      setTimeout(() => { g.style.minHeight = ""; }, 450);
+    };
+    if (calm) { refresh(); return; }
+    g.style.minHeight = g.offsetHeight + "px";
+    [...document.querySelectorAll(".chip")].forEach(c => c.setAttribute("aria-pressed", String(c.dataset.field === state.field)));
+    g.classList.add("out"); clearTimeout(g._t); g._t = setTimeout(swap, 140);
   });
   $("older").addEventListener("click", () => { state.older = !state.older; renderList(); });
   $("signup").addEventListener("submit", sendSignup);

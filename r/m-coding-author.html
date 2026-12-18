@@ -698,16 +698,17 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
 
 .lead .fresh { display: none; }
 .lead { grid-template-columns: minmax(0, 1fr); }
-/* Field filter: a quiet response to the press */
-.chip { transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
-@keyframes chipOn { from { transform: scale(0.97); background-color: var(--surface); color: var(--ink); border-color: var(--line); } }
-.chip.pop { animation: chipOn .24s ease-out; }
-@keyframes gridIn { from { opacity: 0; transform: translateY(6px); } }
-#grid.swap > li { animation: gridIn .3s ease-out both; }
+/* Field filter: the chip eases to its new state; the cards cross-fade */
+.chip { transition: background-color .28s cubic-bezier(.2,.7,.2,1), border-color .28s cubic-bezier(.2,.7,.2,1), color .28s cubic-bezier(.2,.7,.2,1); }
+.chip svg, .chip .n { transition: color .28s cubic-bezier(.2,.7,.2,1), opacity .28s; }
+#grid { transition: opacity .14s ease-out; }
+#grid.out { opacity: 0; }
+@keyframes gridIn { from { opacity: 0; transform: translateY(4px); } }
+#grid.swap > li { animation: gridIn .38s cubic-bezier(.2,.7,.2,1) both; }
 #grid.swap > li:nth-child(2) { animation-delay: .03s; }
 #grid.swap > li:nth-child(3) { animation-delay: .06s; }
-#grid.swap > li:nth-child(n+4) { animation-delay: .09s; }
-@media (prefers-reduced-motion: reduce) { .chip.pop, #grid.swap > li { animation: none; } }
+#grid.swap > li:nth-child(n+4) { animation-delay: .08s; }
+@media (prefers-reduced-motion: reduce) { .chip, #grid { transition: none; } #grid.swap > li { animation: none; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org/", "@type": "JobPosting", "title": "Coding Author (Medical Coding)", "description": "<p>For certified medical coders: write coding scenarios, answer keys and rubrics for AI.<\/p><p>What you do:<\/p><ul><li>Write realistic medical coding scenarios, documentation excerpts and coding questions.<\/li><li>Write answer keys and rationales for code selection, sequencing, modifiers and POA indicators.<\/li><li>Build evaluation rubrics and test cases, including complex and ambiguous documentation.<\/li><li>Review existing coding content against current official guidelines.<\/li><\/ul><p>What you need:<\/p><ul><li>An active CCS, CIC or CPC credential.<\/li><li>Expertise in ICD-10-CM, ICD-10-PCS and CPT from hospital, practice or audit work.<\/li><li>Experience writing or reviewing coding content such as training or exam material.<\/li><li>Access to current code sets and Official Coding Guidelines.<\/li><\/ul><p>Good to know:<\/p><ul><li>No prior AI experience needed.<\/li><\/ul>", "datePosted": "2026-12-11", "validThrough": "2026-12-31", "employmentType": "CONTRACTOR", "hiringOrganization": {"@type": "Organization", "name": "micro1", "sameAs": "https://www.micro1.ai"}, "jobLocationType": "TELECOMMUTE", "applicantLocationRequirements": [{"@type": "Country", "name": "USA"}], "directApply": false, "baseSalary": {"@type": "MonetaryAmount", "currency": "USD", "value": {"@type": "QuantitativeValue", "minValue": 50, "maxValue": 70, "unitText": "HOUR"}}}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="afba6a1b-452e-453f-9350-a9ff25c06b3d"></script>

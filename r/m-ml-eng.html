@@ -698,16 +698,17 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
 
 .lead .fresh { display: none; }
 .lead { grid-template-columns: minmax(0, 1fr); }
-/* Field filter: a quiet response to the press */
-.chip { transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
-@keyframes chipOn { from { transform: scale(0.97); background-color: var(--surface); color: var(--ink); border-color: var(--line); } }
-.chip.pop { animation: chipOn .24s ease-out; }
-@keyframes gridIn { from { opacity: 0; transform: translateY(6px); } }
-#grid.swap > li { animation: gridIn .3s ease-out both; }
+/* Field filter: the chip eases to its new state; the cards cross-fade */
+.chip { transition: background-color .28s cubic-bezier(.2,.7,.2,1), border-color .28s cubic-bezier(.2,.7,.2,1), color .28s cubic-bezier(.2,.7,.2,1); }
+.chip svg, .chip .n { transition: color .28s cubic-bezier(.2,.7,.2,1), opacity .28s; }
+#grid { transition: opacity .14s ease-out; }
+#grid.out { opacity: 0; }
+@keyframes gridIn { from { opacity: 0; transform: translateY(4px); } }
+#grid.swap > li { animation: gridIn .38s cubic-bezier(.2,.7,.2,1) both; }
 #grid.swap > li:nth-child(2) { animation-delay: .03s; }
 #grid.swap > li:nth-child(3) { animation-delay: .06s; }
-#grid.swap > li:nth-child(n+4) { animation-delay: .09s; }
-@media (prefers-reduced-motion: reduce) { .chip.pop, #grid.swap > li { animation: none; } }
+#grid.swap > li:nth-child(n+4) { animation-delay: .08s; }
+@media (prefers-reduced-motion: reduce) { .chip, #grid { transition: none; } #grid.swap > li { animation: none; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org/", "@type": "JobPosting", "title": "ML Engineer", "description": "<p>For machine learning engineers: create, solve and validate hard ML engineering tasks for AI training.<\/p><p>What you do:<\/p><ul><li>Create, solve, review and validate hard machine learning engineering tasks.<\/li><li>Develop and check models, training pipelines and inference systems.<\/li><li>Implement model components, data pipelines, evaluation systems and numerical methods.<\/li><li>Build reproducible workflows with Python and command-line tools.<\/li><\/ul><p>What you need:<\/p><ul><li>A BSc, MSc or PhD in computer science, ML, AI, applied maths, statistics, engineering or a related field.<\/li><li>Strong professional or research experience in machine learning.<\/li><li>Practical Python and experience with coding agents.<\/li><li>Experience in at least one area such as inference, evaluation, data engineering, RAG, MLOps, model optimisation or GPU kernels.<\/li><\/ul><p>Good to know:<\/p><ul><li>Paid per task that meets the project specifications. Minimum submission requirements apply.<\/li><li>Apply, answer screening questions, take a 30-minute AI interview, then a hiring manager review.<\/li><\/ul>", "datePosted": "2026-12-17", "validThrough": "2026-12-31", "employmentType": "CONTRACTOR", "hiringOrganization": {"@type": "Organization", "name": "micro1", "sameAs": "https://www.micro1.ai"}, "jobLocationType": "TELECOMMUTE", "applicantLocationRequirements": [{"@type": "Country", "name": "USA"}, {"@type": "Country", "name": "United Kingdom"}, {"@type": "Country", "name": "Canada"}, {"@type": "Country", "name": "Nigeria"}, {"@type": "Country", "name": "Kenya"}, {"@type": "Country", "name": "South Africa"}, {"@type": "Country", "name": "Ghana"}, {"@type": "Country", "name": "Brazil"}, {"@type": "Country", "name": "Mexico"}, {"@type": "Country", "name": "Colombia"}, {"@type": "Country", "name": "Argentina"}, {"@type": "Country", "name": "Jamaica"}, {"@type": "Country", "name": "Trinidad and Tobago"}, {"@type": "Country", "name": "France"}, {"@type": "Country", "name": "India"}, {"@type": "Country", "name": "Philippines"}], "directApply": false, "baseSalary": {"@type": "MonetaryAmount", "currency": "USD", "value": {"@type": "QuantitativeValue", "minValue": 60, "maxValue": 120, "unitText": "HOUR"}}}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="afba6a1b-452e-453f-9350-a9ff25c06b3d"></script>
