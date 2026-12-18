@@ -715,7 +715,7 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
             <label>Work email<input name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required></label>
             <button class="apply" type="submit">Register interest</button>
             <p role="status" id="bizMsg"></p>
-            <p class="refnote">Opens micro1's company sign-up in a new tab with your programme selected. Referral link, free for the company.</p>
+            <p class="refnote">Opens micro1's company sign-up in a new tab. Referral link, free for the company.</p>
           </form>
           <p class="fine">We keep your email and the programme you chose to follow up with you. <a href="#privacy">Privacy</a>. Questions first? Write to <span class="contact" id="bizContact"></span></p>
         </aside>
@@ -768,7 +768,7 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
             <p class="fine">Requirements and payments are micro1's own, read on its company portal on 17 December 2026. Payment is for data micro1 approves. micro1 can change these at any time, and its portal is the reference.</p></section>
           <section class="sec"><h2>How it works</h2>
             <ol class="steps">
-              <li><div><strong>Register interest on this page</strong><p>We save your email, and micro1's sign-up opens with your programme selected.</p></div></li>
+              <li><div><strong>Register interest on this page</strong><p>We save your email, and micro1's sign-up opens in a new tab.</p></div></li>
               <li><div><strong>Set up the company profile</strong><p>An authorised person creates the profile on micro1's portal and lists the data the company holds.</p></div></li>
               <li><div><strong>micro1 reviews it</strong><p>Its team decides whether the data fits a partnership. It can decline.</p></div></li>
               <li><div><strong>Agree terms with micro1</strong><p>The contract is between the company and micro1. The company then transfers the data micro1 approved.</p></div></li>
@@ -2982,7 +2982,7 @@ function bizStatus(st) {
   bizSt = st; bizMark();
 }
 function bizMark() { const v = $("bizForm").elements.programme.value; document.querySelectorAll(".pg").forEach(c => { const b = c.querySelector(".pg-pick"), on = b.dataset.prog === v; c.classList.toggle("is-on", on); b.textContent = on ? "Selected" : "Choose this programme"; b.setAttribute("aria-pressed", on); });  bizPanel(); }
-function bizUrl(prog) { const id = BIZ_OPP[prog]; return id ? COMPANY_REF_URL.replace("/register/?", "/register?") + "&opportunity=" + id : COMPANY_REF_URL; }
+function bizUrl(prog) { const id = BIZ_OPP[prog], u = COMPANY_REF_URL.replace("/register/?", "/get-started?"); return id ? u + "&opportunity=" + id : u; }
 function sendBiz(e) {
   e.preventDefault();
   const f = e.target, v = n => (f.elements[n].value || "").trim(), say = t => { $("bizMsg").textContent = t; };
@@ -2994,8 +2994,12 @@ function sendBiz(e) {
   track("Business register", prog);
   let copied = false; try { if (navigator.clipboard) { navigator.clipboard.writeText(em); copied = true; } } catch (x) {}
   const w = window.open(url, "_blank"); if (w) { try { w.opener = null; } catch (x) {} }
-  $("bizMsg").innerHTML = (w === null ? "Your browser blocked the new tab. " : "Thank you. micro1's sign-up opened in a new tab" + (BIZ_OPP[prog] ? " with " + esc(prog) + " selected" : "") + ". ") +
-    (copied ? "Your email is copied: paste it into micro1's email box. " : "Enter " + esc(em) + " in micro1's email box. ") +
+  const stName = { active: "Active", winding: "Winding down", defunct: "Defunct" }[bizSt];
+  const steps = !BIZ_OPP[prog] ? "On micro1, choose your company status and a programme, then tap Continue."
+    : bizSt === "active" ? "On micro1, " + esc(prog) + " is already ticked: tap Continue."
+    : "On micro1, choose " + stName + ", tick " + esc(prog) + ", then tap Continue.";
+  $("bizMsg").innerHTML = (w === null ? "Your browser blocked the new tab. " : "micro1's sign-up opened in a new tab. ") + steps + " " +
+    (copied ? "Your email is copied: paste it on the next screen. " : "Enter " + esc(em) + " on the next screen. ") +
     '<a href="' + url.replace(/&/g, "&amp;") + '" target="_blank" rel="noopener sponsored">Open micro1\'s sign-up</a>';
 }
 function start() {
