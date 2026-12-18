@@ -596,6 +596,8 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
 .biz.rp > .back:hover { color: #FFFFFF; }
 .biz.rp .rhero .cat { color: #D9BF8C; }
 .biz.rp .rhero .bz-proof { margin-top: 14px; padding-left: 12px; border-left: 2px solid #D9BF8C; color: #E8E2D4; font-size: 14px; line-height: 1.5; max-width: 560px; }
+.biz.rp .rhero .bz-free { display: inline-block; font-size: 13px; font-weight: 600; color: #121314; background: #D9BF8C; border-radius: 999px; padding: 4px 12px; }
+.biz .rmain > .sum { margin: 4px 0 22px; position: static; top: auto; }
 .biz .steps > li::before { color: #B8975A; font-weight: 400; font-size: 24px; line-height: 1.05; }
 .biz.rp .rhero .lede { color: rgba(255, 255, 255, 0.72); }
 .biz .sum-name { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 15px; color: #000; }
@@ -739,10 +741,10 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
   <main class="view" id="businessView" hidden>
     <article class="rp biz">
       <a class="back" href="#roles">← JobSourced</a>
-      <header class="rhero"><p class="meta"><span class="new">For companies</span><span class="cat">Data licensing</span></p>
+      <header class="rhero"><p class="meta"><span class="bz-free">Free to register</span></p>
         <h1>Get paid for your company's data</h1>
         <p class="lede">micro1, a US AI data company, pays companies $20K to $3M+ to license the data they already hold, such as documents, code and design files, to train AI. Open to active companies and to those that have closed.</p>
-        <p class="bz-proof">In October 2026 micro1 committed $1 billion over 12 months to licensing company data. It costs the company nothing to register.</p></header>
+        <p class="bz-proof">In October 2026 micro1 committed $1 billion over 12 months to licensing company data.</p></header>
       <div class="rgrid">
         <aside class="sum" id="enquire">
           <p class="sum-name" id="sumName">3 programmes for active companies</p>
@@ -756,13 +758,13 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
             <label>Work email<input name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required></label>
             <button class="apply" type="submit">Continue</button>
             <p role="status" id="bizMsg"></p>
-            <p class="refnote">Opens the sign-up in a new tab. Referral link, free for the company.</p>
+            <p class="refnote"><strong>Free to register.</strong> Opens the sign-up in a new tab. Referral link.</p>
           </form>
           <p class="fine">We keep your email and the programme you chose to follow up with you. <a href="#privacy">Privacy</a>. Questions first? Write to <span class="contact" id="bizContact"></span></p>
         </aside>
         <div class="rmain">
           <section class="sec"><h2>What is your company's status?</h2>
-            <p class="pg-intro">micro1 runs several programmes. Which ones a company can join depends on whether it is still trading.</p>
+            <p class="pg-intro">Which programmes a company can join depends on whether it is still trading.</p>
             <div class="st-pick" role="radiogroup" aria-label="Company status">
               <button type="button" class="st" role="radio" aria-checked="true" data-st="active"><strong>Active</strong><span>Operating and taking on business</span></button>
               <button type="button" class="st" role="radio" aria-checked="false" data-st="winding"><strong>Winding down</strong><span>Closing, or no longer taking on new business</span></button>
@@ -3059,7 +3061,7 @@ function sendBiz(e) {
 }
 function start() {
   $("copyYear").textContent = new Date().getFullYear();
-  $("operator").textContent = OPERATOR; $("bizOperator").textContent = OPERATOR + (LEGAL.siren ? ", SIREN " + LEGAL.siren : ""); $("bizContact").textContent = CONTACT_EMAIL; $("bizForm").addEventListener("submit", sendBiz); $("bizForm").elements.programme.addEventListener("change", bizMark); document.querySelectorAll(".st").forEach(b => b.addEventListener("click", () => bizStatus(b.dataset.st))); document.querySelectorAll(".pg-faq").forEach(b => b.addEventListener("click", () => { const f = document.querySelector(".bz-faq"); f.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); const s = f.querySelector("summary"); if (s) s.focus({ preventScroll: true }); })); bizStatus("active"); document.querySelectorAll(".pg-pick").forEach(b => b.addEventListener("click", () => { const sel = $("bizForm").elements.programme; sel.value = b.dataset.prog; bizMark(); $("bizMsg").textContent = ""; $("enquire").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => $("bizForm").elements.email.focus({ preventScroll: true }), 400); })); $("pvContact").textContent = CONTACT_EMAIL;
+  $("operator").textContent = OPERATOR; $("bizOperator").textContent = OPERATOR + (LEGAL.siren ? ", SIREN " + LEGAL.siren : ""); $("bizContact").textContent = CONTACT_EMAIL; $("bizForm").addEventListener("submit", sendBiz); $("bizForm").elements.programme.addEventListener("change", bizMark); document.querySelectorAll(".st").forEach(b => b.addEventListener("click", () => bizStatus(b.dataset.st))); document.querySelectorAll(".pg-faq").forEach(b => b.addEventListener("click", () => { const f = document.querySelector(".bz-faq"); f.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); const s = f.querySelector("summary"); if (s) s.focus({ preventScroll: true }); })); bizStatus("active"); document.querySelectorAll(".pg-pick").forEach(b => b.addEventListener("click", () => { const sel = $("bizForm").elements.programme; sel.value = b.dataset.prog; bizMark(); $("bizMsg").textContent = ""; $("enquire").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => $("bizForm").elements.email.focus({ preventScroll: true }), 400); })); $("pvContact").textContent = CONTACT_EMAIL; { const mq = matchMedia("(max-width: 980px)"), place = () => { const a = $("enquire"), m = document.querySelector(".biz .rmain"), first = m && m.querySelector(".sec"); if (!a || !m || !first) return; if (mq.matches) { if (first.nextElementSibling !== a) first.after(a); } else if (a.parentNode === m) m.before(a); }; (mq.addEventListener ? mq.addEventListener("change", place) : mq.addListener(place)); place(); }
   $("legalList").innerHTML = [OPERATOR + ", " + LEGAL.form, LEGAL.siren && "SIREN " + LEGAL.siren, LEGAL.address && "Registered office: " + LEGAL.address, LEGAL.capital && "Share capital: " + LEGAL.capital, LEGAL.director && "Publication director: " + LEGAL.director, "Contact: " + CONTACT_EMAIL, LEGAL.host && "Host: " + LEGAL.host].filter(Boolean).map(x => "<li>" + esc(x) + "</li>").join("");
   $("pvAlerts").textContent = SIGNUP_ENDPOINT ? "If you join the job alerts, or add your email when you tap Apply, we keep your email address, the field or role you had selected and the date. We use them only to send you new roles. An email added at Apply is remembered in your browser, and we pass it to micro1 in the link so its form is filled in for you." + (SIGNUP_PROCESSOR ? " They are stored with " + SIGNUP_PROCESSOR + "." : "") + " We keep them until you ask to be removed." : "Job alerts are not open yet, so no email addresses are collected.";
   $("pvStats").textContent = ANALYTICS_TOOL ? "We count visits and clicks on Apply with " + ANALYTICS_TOOL + ", to see which roles are useful. Umami sets no cookies and does not store your IP address. The counts are not tied to your name or email." : "This site does not count or track visits."; $("contact").textContent = CONTACT_EMAIL;
