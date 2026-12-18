@@ -2982,7 +2982,7 @@ function bizStatus(st) {
   bizSt = st; bizMark();
 }
 function bizMark() { const v = $("bizForm").elements.programme.value; document.querySelectorAll(".pg").forEach(c => { const b = c.querySelector(".pg-pick"), on = b.dataset.prog === v; c.classList.toggle("is-on", on); b.textContent = on ? "Selected" : "Choose this programme"; b.setAttribute("aria-pressed", on); });  bizPanel(); }
-function bizUrl(prog) { const id = BIZ_OPP[prog], u = COMPANY_REF_URL.replace("/register/?", "/get-started?"); return id ? u + "&opportunity=" + id : u; }
+function bizUrl(prog) { const id = BIZ_OPP[prog], u = COMPANY_REF_URL.replace("/register/?", "/get-started?"); return id ? u + "&opportunity=" + id + (bizSt === "active" ? "#:~:text=" + encodeURIComponent(prog) : "") : u; }
 function sendBiz(e) {
   e.preventDefault();
   const f = e.target, v = n => (f.elements[n].value || "").trim(), say = t => { $("bizMsg").textContent = t; };
@@ -2996,7 +2996,7 @@ function sendBiz(e) {
   const w = window.open(url, "_blank"); if (w) { try { w.opener = null; } catch (x) {} }
   const stName = { active: "Active", winding: "Winding down", defunct: "Defunct" }[bizSt];
   const steps = !BIZ_OPP[prog] ? "On micro1, choose your company status and a programme, then tap Continue."
-    : bizSt === "active" ? "On micro1, " + esc(prog) + " is already ticked further down: tap Continue at the bottom of the screen."
+    : bizSt === "active" ? "On micro1, " + esc(prog) + " is already ticked: tap Continue at the bottom of the screen."
     : "On micro1, choose " + stName + ", tick " + esc(prog) + " further down, then tap Continue at the bottom of the screen.";
   $("bizMsg").innerHTML = (w === null ? "Your browser blocked the new tab. " : "micro1's sign-up opened in a new tab. ") + steps + " " +
     (copied ? "Your email is copied: paste it on the next screen. " : "Enter " + esc(em) + " on the next screen. ") +
