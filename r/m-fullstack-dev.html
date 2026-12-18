@@ -194,6 +194,16 @@ h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(32px, 
 .biz .rmain .sec { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 22px 0; }
 .biz .rmain .sec:last-child { border-bottom: 0; }
 .bz-h { font-family: var(--font-display); font-weight: 700; font-size: 18px; margin: 0 0 2px; }
+.st-pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 22px; }
+.st { font: inherit; text-align: left; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.st strong { font-family: var(--font-display); font-size: 16px; }
+.st span { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.st:hover { border-color: var(--accent); }
+.st[aria-checked="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--tint); }
+.st:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.pg-count { font-family: var(--font-display); font-weight: 700; font-size: 17px; margin: 0 0 14px; }
+.pg[hidden] { display: none; }
+@media (max-width: 760px) { .st-pick { grid-template-columns: minmax(0, 1fr); } }
 .pg-intro { margin: 0 0 18px; color: var(--muted); }
 .pg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .pg { position: relative; border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px 22px; background: var(--surface); box-shadow: 0 1px 0 rgba(19,32,27,.04), 0 12px 32px -20px rgba(19,32,27,.28); overflow: hidden; }
