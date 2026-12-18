@@ -619,6 +619,12 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
 .bz-faq details[open] summary::after { content: "\2212"; }
 .bz-faq summary:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
 .bz-faq details p { margin: 0 0 16px; color: #3C4842; max-width: 64ch; }
+
+.biz .pg-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 18px; }
+.biz .pg-acts .pg-pick { margin-top: 0; }
+.biz .pg-faq { font: inherit; font-size: 14px; font-weight: 500; color: #000; background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-decoration-color: #B8975A; text-underline-offset: 4px; }
+.biz .pg-faq:hover { text-decoration-thickness: 2px; }
+.biz .pg-faq:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="afba6a1b-452e-453f-9350-a9ff25c06b3d"></script>
 </head>
@@ -722,8 +728,7 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
       <a class="back" href="#roles">← JobSourced</a>
       <header class="rhero"><p class="meta"><span class="new">For companies</span><span class="cat">Data licensing</span></p>
         <h1>License your company's data for AI training</h1>
-        <p class="lede">AI labs pay companies for the data built up in their work: documents, code, design files and video of work being done. JobSourced introduces companies to micro1, a US data company that runs five licensing programmes. Companies that are winding down or have closed can take part in three of them.</p>
-        <p class="bz-cta"><button type="button" class="bz-start" id="bizStart">Start with your company's status</button></p></header>
+        <p class="lede">AI labs pay companies for the data built up in their work: documents, code, design files and video of work being done. JobSourced introduces companies to micro1, a US data company that runs five licensing programmes. Companies that are winding down or have closed can take part in three of them.</p></header>
       <div class="rgrid">
         <aside class="sum" id="enquire">
           <p class="sum-name" id="sumName">4 programmes for active companies</p>
@@ -756,35 +761,35 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
                   <p class="pg-pay"><span class="pg-amt">$100K to $3M+</span><span class="pg-per">per approved data package</span></p></div>
                 <p class="pg-desc">Internal documentation from established companies: SOPs, knowledge bases, CRM metadata, project histories, QA processes and operational communications.</p>
                 <p class="pg-key">30+ employees, US and Western markets</p>
-                <button type="button" class="pg-pick" data-prog="Enterprise Data Partners">Choose this programme</button>
+                <div class="pg-acts"><button type="button" class="pg-pick" data-prog="Enterprise Data Partners">Choose this programme</button><button type="button" class="pg-faq">Questions companies ask</button></div>
               </li>
               <li class="pg" data-st="winding defunct">
                 <div class="pg-top"><div class="pg-name"><h3>Defunct Company Data Partnership</h3></div>
                   <p class="pg-pay"><span class="pg-amt">$100K to $3M+</span><span class="pg-per">per approved data package</span></p></div>
                 <p class="pg-desc">Data from companies that are no longer operating: the records, documents and files they left behind.</p>
                 <p class="pg-key">30+ employees at peak, in 10 eligible countries</p>
-                <button type="button" class="pg-pick" data-prog="Defunct Company Data Partnership">Choose this programme</button>
+                <div class="pg-acts"><button type="button" class="pg-pick" data-prog="Defunct Company Data Partnership">Choose this programme</button><button type="button" class="pg-faq">Questions companies ask</button></div>
               </li>
               <li class="pg" data-st="active winding defunct">
                 <div class="pg-top"><div class="pg-name"><h3>Design and Engineering Data License</h3></div>
                   <p class="pg-pay"><span class="pg-amt">$20K to $1M+</span><span class="pg-per">per approved data package</span></p></div>
                 <p class="pg-desc">CAD, BIM and CAM files, drawings, specifications, bills of materials, shop and inspection records, PCB designs, firmware and controls code.</p>
                 <p class="pg-key">Any company size, worldwide except sanctioned countries and China</p>
-                <button type="button" class="pg-pick" data-prog="Design and Engineering Data License">Choose this programme</button>
+                <div class="pg-acts"><button type="button" class="pg-pick" data-prog="Design and Engineering Data License">Choose this programme</button><button type="button" class="pg-faq">Questions companies ask</button></div>
               </li>
               <li class="pg" data-st="active winding defunct">
                 <div class="pg-top"><div class="pg-name"><h3>Codebase License</h3></div>
                   <p class="pg-pay"><span class="pg-amt">$20K to $1M</span><span class="pg-per">per approved data package</span></p></div>
                 <p class="pg-desc">Codebases, gaming and non-gaming, with the supporting software development (SDLC) data.</p>
                 <p class="pg-key">5+ employees, North America</p>
-                <button type="button" class="pg-pick" data-prog="Codebase License">Choose this programme</button>
+                <div class="pg-acts"><button type="button" class="pg-pick" data-prog="Codebase License">Choose this programme</button><button type="button" class="pg-faq">Questions companies ask</button></div>
               </li>
               <li class="pg" data-st="active">
                 <div class="pg-top"><div class="pg-name"><h3>Video Data Collection Partnership</h3></div>
                   <p class="pg-pay"><span class="pg-amt">$8 to $10</span><span class="pg-per">per hour of approved video</span></p></div>
                 <p class="pg-desc">Ongoing video of employees doing their day-to-day work, used to train and evaluate AI.</p>
                 <p class="pg-key">3+ employees, worldwide</p>
-                <button type="button" class="pg-pick" data-prog="Video Data Collection Partnership">Choose this programme</button>
+                <div class="pg-acts"><button type="button" class="pg-pick" data-prog="Video Data Collection Partnership">Choose this programme</button><button type="button" class="pg-faq">Questions companies ask</button></div>
               </li>
             </ol>
             <p class="fine">Requirements and payments are micro1's own, read on its company portal on 17 December 2026. Payment is for data micro1 approves. micro1 can change these at any time, and its portal is the reference.</p></section>
@@ -3047,7 +3052,7 @@ function sendBiz(e) {
 }
 function start() {
   $("copyYear").textContent = new Date().getFullYear();
-  $("operator").textContent = OPERATOR; $("bizOperator").textContent = OPERATOR + (LEGAL.siren ? ", SIREN " + LEGAL.siren : ""); $("bizContact").textContent = CONTACT_EMAIL; $("bizForm").addEventListener("submit", sendBiz); $("bizForm").elements.programme.addEventListener("change", bizMark); document.querySelectorAll(".st").forEach(b => b.addEventListener("click", () => bizStatus(b.dataset.st))); $("bizStart").addEventListener("click", () => { const p = document.querySelector(".st-pick"); p.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); p.querySelector('.st[aria-checked="true"]').focus({ preventScroll: true }); }); bizStatus("active"); document.querySelectorAll(".pg-pick").forEach(b => b.addEventListener("click", () => { const sel = $("bizForm").elements.programme; sel.value = b.dataset.prog; bizMark(); $("bizMsg").textContent = ""; $("enquire").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => $("bizForm").elements.email.focus({ preventScroll: true }), 400); })); $("pvContact").textContent = CONTACT_EMAIL;
+  $("operator").textContent = OPERATOR; $("bizOperator").textContent = OPERATOR + (LEGAL.siren ? ", SIREN " + LEGAL.siren : ""); $("bizContact").textContent = CONTACT_EMAIL; $("bizForm").addEventListener("submit", sendBiz); $("bizForm").elements.programme.addEventListener("change", bizMark); document.querySelectorAll(".st").forEach(b => b.addEventListener("click", () => bizStatus(b.dataset.st))); document.querySelectorAll(".pg-faq").forEach(b => b.addEventListener("click", () => { const f = document.querySelector(".bz-faq"); f.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); const s = f.querySelector("summary"); if (s) s.focus({ preventScroll: true }); })); bizStatus("active"); document.querySelectorAll(".pg-pick").forEach(b => b.addEventListener("click", () => { const sel = $("bizForm").elements.programme; sel.value = b.dataset.prog; bizMark(); $("bizMsg").textContent = ""; $("enquire").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => $("bizForm").elements.email.focus({ preventScroll: true }), 400); })); $("pvContact").textContent = CONTACT_EMAIL;
   $("legalList").innerHTML = [OPERATOR + ", " + LEGAL.form, LEGAL.siren && "SIREN " + LEGAL.siren, LEGAL.address && "Registered office: " + LEGAL.address, LEGAL.capital && "Share capital: " + LEGAL.capital, LEGAL.director && "Publication director: " + LEGAL.director, "Contact: " + CONTACT_EMAIL, LEGAL.host && "Host: " + LEGAL.host].filter(Boolean).map(x => "<li>" + esc(x) + "</li>").join("");
   $("pvAlerts").textContent = SIGNUP_ENDPOINT ? "If you join the job alerts, or add your email when you tap Apply, we keep your email address, the field or role you had selected and the date. We use them only to send you new roles. An email added at Apply is remembered in your browser, and we pass it to micro1 in the link so its form is filled in for you." + (SIGNUP_PROCESSOR ? " They are stored with " + SIGNUP_PROCESSOR + "." : "") + " We keep them until you ask to be removed." : "Job alerts are not open yet, so no email addresses are collected.";
   $("pvStats").textContent = ANALYTICS_TOOL ? "We count visits and clicks on Apply with " + ANALYTICS_TOOL + ", to see which roles are useful. Umami sets no cookies and does not store your IP address. The counts are not tied to your name or email." : "This site does not count or track visits."; $("contact").textContent = CONTACT_EMAIL;
