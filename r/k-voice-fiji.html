@@ -669,6 +669,29 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
 .top .brand svg { width: 24px; height: 24px; }
 .fcols .brand { font-size: 17px; }
 @media (max-width: 760px) { .top .brand { font-size: 16px; gap: 8px; } .top .brand svg { width: 21px; height: 21px; } }
+
+/* About and FAQ: same frame as the role pages */
+.rp.info { max-width: 820px; }
+.rp.info .rhero .lede { max-width: 620px; }
+.rp.info .rmain { padding: 8px 32px; align-self: stretch; }
+.rp.info .rmain > section.card2 { gap: 6px; padding: 22px 0; }
+.rp.info .rmain > section.card2 h2 { font-size: 18px; margin: 0; }
+.rp.info .rmain > section.card2 p { color: var(--muted); }
+.rp.info .rmain > section.card2 + section.card2 { border-top: 1px solid #EFEBE2; }
+.info-facts { list-style: none; margin: 0; padding: 22px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border-bottom: 1px solid #EFEBE2; }
+.info-facts li { display: flex; flex-direction: column; gap: 4px; padding-left: 14px; border-left: 2px solid rgba(23, 135, 92, .45); }
+.info-facts strong { font-family: var(--font-display); font-size: 22px; letter-spacing: -0.01em; }
+.info-facts span { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.info-faq details { border-bottom: 1px solid #EFEBE2; }
+.info-faq details:last-child { border-bottom: 0; }
+.info-faq summary { cursor: pointer; list-style: none; position: relative; padding: 18px 32px 18px 0; font-weight: 600; font-size: 15px; color: var(--ink); }
+.info-faq summary::-webkit-details-marker { display: none; }
+.info-faq summary::after { content: "+"; position: absolute; right: 4px; top: 15px; font-size: 20px; font-weight: 400; color: var(--accent); }
+.info-faq details[open] summary::after { content: "\2212"; }
+.info-faq summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.info-faq details p { color: var(--muted); padding: 0 32px 18px 0; margin: 0; }
+.rp.info .faq-contact { color: #FFFFFF; font-weight: 600; }
+@media (max-width: 760px) { .rp.info .rmain { padding: 4px 20px; } .info-facts { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org/", "@type": "JobPosting", "title": "Voice Actor: Fiji English Accent", "description": "<p>Record voice samples in a Fiji English accent for a company&#39;s customer-service AI voice.<\/p><p>What you do:<\/p><ul><li>Record voice samples from varied scripts: conversational, narrative and instructional.<\/li><li>Speak clearly and naturally, with control over tone and pacing.<\/li><li>Do several takes with different emotion and emphasis.<\/li><li>Follow recording and file guidelines.<\/li><\/ul><p>What you need:<\/p><ul><li>English spoken with a Fiji accent.<\/li><li>A clear, natural voice.<\/li><li>A good microphone and a quiet room.<\/li><\/ul><p>Good to know:<\/p><ul><li>About 4 hours a week.<\/li><li>Recordings are used only for one company&#39;s customer-service AI voice.<\/li><\/ul>", "datePosted": "2026-12-03", "validThrough": "2026-12-31", "employmentType": "CONTRACTOR", "hiringOrganization": {"@type": "Organization", "name": "Mercor", "sameAs": "https://mercor.com"}, "jobLocationType": "TELECOMMUTE", "applicantLocationRequirements": [{"@type": "Country", "name": "USA"}, {"@type": "Country", "name": "United Kingdom"}, {"@type": "Country", "name": "Canada"}, {"@type": "Country", "name": "Nigeria"}, {"@type": "Country", "name": "Kenya"}, {"@type": "Country", "name": "South Africa"}, {"@type": "Country", "name": "Ghana"}, {"@type": "Country", "name": "Brazil"}, {"@type": "Country", "name": "Mexico"}, {"@type": "Country", "name": "Colombia"}, {"@type": "Country", "name": "Argentina"}, {"@type": "Country", "name": "Jamaica"}, {"@type": "Country", "name": "Trinidad and Tobago"}, {"@type": "Country", "name": "France"}, {"@type": "Country", "name": "India"}, {"@type": "Country", "name": "Philippines"}], "directApply": false, "baseSalary": {"@type": "MonetaryAmount", "currency": "USD", "value": {"@type": "QuantitativeValue", "minValue": 50, "maxValue": 50, "unitText": "HOUR"}}}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="afba6a1b-452e-453f-9350-a9ff25c06b3d"></script>
