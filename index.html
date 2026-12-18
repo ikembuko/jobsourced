@@ -745,14 +745,14 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
         <p class="bz-proof">In October 2026 micro1 committed $1 billion over 12 months to licensing company data. It costs the company nothing to register.</p></header>
       <div class="rgrid">
         <aside class="sum" id="enquire">
-          <p class="sum-name" id="sumName">4 programmes for active companies</p>
+          <p class="sum-name" id="sumName">3 programmes for active companies</p>
           <p class="sumpay"><span class="amt" id="sumAmt">$20K to $3M+</span><span class="per" id="sumPer">paid to your company by micro1, depending on the programme</span></p>
           <p class="sum-data" id="sumData" hidden></p>
           <div class="sum-req" id="sumReq" hidden></div>
           <dl class="sfacts" id="sumFacts"></dl>
           <form class="biz-form" id="bizForm" novalidate>
             <h2 class="bz-h">Register interest</h2>
-            <label>Programme<select name="programme" required><option value="">Choose one</option><option data-st="active">Enterprise Data Partners</option><option data-st="winding defunct">Defunct Company Data Partnership</option><option data-st="active winding defunct">Design and Engineering Data License</option><option data-st="active winding defunct">Codebase License</option><option data-st="active">Video Data Collection Partnership</option><option>Not sure yet</option></select></label>
+            <label>Programme<select name="programme" required><option value="">Choose one</option><option data-st="active">Enterprise Data Partners</option><option data-st="winding defunct">Defunct Company Data Partnership</option><option data-st="active winding defunct">Design and Engineering Data License</option><option data-st="active winding defunct">Codebase License</option><option>Not sure yet</option></select></label>
             <label>Work email<input name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required></label>
             <button class="apply" type="submit">Continue</button>
             <p role="status" id="bizMsg"></p>
@@ -762,13 +762,13 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
         </aside>
         <div class="rmain">
           <section class="sec"><h2>What is your company's status?</h2>
-            <p class="pg-intro">micro1 runs five programmes. Which ones a company can join depends on whether it is still trading.</p>
+            <p class="pg-intro">micro1 runs several programmes. Which ones a company can join depends on whether it is still trading.</p>
             <div class="st-pick" role="radiogroup" aria-label="Company status">
               <button type="button" class="st" role="radio" aria-checked="true" data-st="active"><strong>Active</strong><span>Operating and taking on business</span></button>
               <button type="button" class="st" role="radio" aria-checked="false" data-st="winding"><strong>Winding down</strong><span>Closing, or no longer taking on new business</span></button>
               <button type="button" class="st" role="radio" aria-checked="false" data-st="defunct"><strong>Defunct</strong><span>No longer operating</span></button>
             </div>
-            <h3 class="pg-count" id="pgCount" aria-live="polite">4 programmes open to active companies</h3>
+            <h3 class="pg-count" id="pgCount" aria-live="polite">3 programmes open to active companies</h3>
             <ol class="pg-list">
               <li class="pg" data-st="active">
                 <div class="pg-top"><div class="pg-name"><h3>Enterprise Data Partners</h3></div>
@@ -798,13 +798,6 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
                 <dl class="pg-key"><div><dt>Company size</dt><dd>5+ employees</dd></div><div><dt>Location</dt><dd>North America</dd></div></dl>
                 <div class="pg-acts"><button type="button" class="pg-pick" data-prog="Codebase License">Choose this programme</button><button type="button" class="pg-faq">Questions companies ask</button></div>
               </li>
-              <li class="pg" data-st="active">
-                <div class="pg-top"><div class="pg-name"><h3>Video Data Collection Partnership</h3></div>
-                  <p class="pg-pay"><span class="pg-lbl">Paid to your company</span><span class="pg-amt">$8 to $10</span><span class="pg-per">per hour of approved video</span></p></div>
-                <p class="pg-lab2">Data you provide</p><p class="pg-desc">Ongoing video of employees doing their day-to-day work, used to train and evaluate AI.</p>
-                <dl class="pg-key"><div><dt>Company size</dt><dd>3+ employees</dd></div><div><dt>Location</dt><dd>Worldwide</dd></div></dl>
-                <div class="pg-acts"><button type="button" class="pg-pick" data-prog="Video Data Collection Partnership">Choose this programme</button><button type="button" class="pg-faq">Questions companies ask</button></div>
-              </li>
             </ol>
             <p class="fine">Requirements and payments are micro1's own, read on its company portal on 17 December 2026. Payment is for data micro1 approves. micro1 can change these at any time, and its portal is the reference.</p></section>
           <section class="sec"><h2>How it works</h2>
@@ -822,7 +815,7 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
             <details><summary>What kind of data counts?</summary><p>Data the company already generates in its everyday work. For the Enterprise programme micro1 lists software and engineering (code, technical documents, bug tracking, product planning), finance and accounting (processes, reconciliations, approvals, reporting), customer support (tickets, QA processes, knowledge bases), sales and CRM (CRM data, playbooks, revenue operations), legal and contracts (policies, contract workflows, compliance documents) and operations and logistics (SOPs, inventory, fulfilment). Data should be mainly in English, ideally several years of records across several systems. micro1 sets no fixed minimum volume.</p></details>
             <details><summary>How much is paid?</summary><p>micro1 prices each data package on its nature, scale and value. For enterprise data it gives three bands: $100K to $500K for a qualified data partnership, $500K to $3M for large datasets or several teams and business functions, and $3M+ for highly unique, proprietary data. The other programmes have the ranges shown on their cards.</p></details>
             <details><summary>What happens after we register?</summary><p>micro1 reviews the company and runs a short AI interview to check the fit. A Data Partnership Manager then discusses the data, the licensing terms and next steps. If both sides agree, the company signs a contract, transfers the data through micro1's systems, and micro1 checks it is complete before accepting it.</p></details>
-            <details><summary>When is the company paid?</summary><p>After micro1 accepts the data. micro1 states it has up to 30 days after transfer to review and approve the data, and pays within 30 days after that. Registering, applying or signing does not on its own lead to payment. Video data is paid per hour of video micro1 approves.</p></details>
+            <details><summary>When is the company paid?</summary><p>After micro1 accepts the data. micro1 states it has up to 30 days after transfer to review and approve the data, and pays within 30 days after that. Registering, applying or signing does not on its own lead to payment.</p></details>
             <details><summary>How is the data protected?</summary><p>micro1 states that it removes or transforms personal information before any data is shared with third parties, so the company does not have to anonymise the data itself, and that it does not resell or distribute data until personal information is anonymised. Each company's data is kept separate, with access limited to a small number of authorised staff on company-managed devices. Raw data is kept only for an agreed period and deleted on schedule or on request, and the company can review samples of the prepared data before it is used. Confirm these points in the contract.</p></details>
             <details><summary>Who uses the data, and who owns it?</summary><p>micro1 licenses the data only to AI labs and companies based in the US and allied countries, to train and evaluate AI. The company keeps ownership of its underlying data.</p></details>
             <details><summary>How long does it take?</summary><p>micro1 gives no fixed timeframe. It depends on the company's eligibility, how complex the data is, legal requirements and how quickly the company completes each step.</p></details>
@@ -3007,7 +3000,7 @@ const BIZ_INFO = {
   "Video Data Collection Partnership": { amt: "$8 to $10", per: "per hour of approved video", data: "Ongoing video of employees doing their day-to-day work.", req: ["At least 3 employees available a few hours a week", "iPhone 12 or newer, Google Pixel 6 or newer, or Samsung Galaxy S22 or newer"], f: [["Industry", "Any"], ["Language", "English"], ["Sign-up", "Personal email accepted"]] }
 };
 const BIZ_ST = {
-  active: { name: "4 programmes for active companies", amt: "$20K to $3M+", size: "Depends on the programme" },
+  active: { name: "3 programmes for active companies", amt: "$20K to $3M+", size: "Depends on the programme" },
   winding: { name: "3 programmes for companies winding down", amt: "$20K to $3M+", size: "Depends on the programme" },
   defunct: { name: "3 programmes for defunct companies", amt: "$20K to $3M+", size: "Depends on the programme" }
 };
