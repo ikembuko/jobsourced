@@ -698,6 +698,16 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
 
 .lead .fresh { display: none; }
 .lead { grid-template-columns: minmax(0, 1fr); }
+/* Field filter: a quiet response to the press */
+.chip { transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+@keyframes chipOn { from { transform: scale(0.97); background-color: var(--surface); color: var(--ink); border-color: var(--line); } }
+.chip.pop { animation: chipOn .24s ease-out; }
+@keyframes gridIn { from { opacity: 0; transform: translateY(6px); } }
+#grid.swap > li { animation: gridIn .3s ease-out both; }
+#grid.swap > li:nth-child(2) { animation-delay: .03s; }
+#grid.swap > li:nth-child(3) { animation-delay: .06s; }
+#grid.swap > li:nth-child(n+4) { animation-delay: .09s; }
+@media (prefers-reduced-motion: reduce) { .chip.pop, #grid.swap > li { animation: none; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org/", "@type": "JobPosting", "title": "Internal Medicine Hospitalist", "description": "<p>For internal medicine hospitalists: review medical records and clinical notes for AI training.<\/p><p>What you do:<\/p><ul><li>Review medical records, including FHIR data and clinical notes, for AI training.<\/li><li>Check whether clinical statements are supported by the record.<\/li><li>Review adult inpatient notes: history, medication reconciliation, assessment and plan.<\/li><li>Apply written guidelines consistently.<\/li><\/ul><p>What you need:<\/p><ul><li>5+ years as a hospitalist.<\/li><li>MD or DO, board-certified in internal medicine.<\/li><li>Inpatient hospitalist work in the last 2 years.<\/li><li>Strong knowledge of inpatient notes, from admission to discharge.<\/li><\/ul>", "datePosted": "2026-12-09", "validThrough": "2026-12-31", "employmentType": "CONTRACTOR", "hiringOrganization": {"@type": "Organization", "name": "micro1", "sameAs": "https://www.micro1.ai"}, "jobLocationType": "TELECOMMUTE", "applicantLocationRequirements": [{"@type": "Country", "name": "USA"}, {"@type": "Country", "name": "United Kingdom"}, {"@type": "Country", "name": "Canada"}, {"@type": "Country", "name": "Nigeria"}, {"@type": "Country", "name": "Kenya"}, {"@type": "Country", "name": "South Africa"}, {"@type": "Country", "name": "Ghana"}, {"@type": "Country", "name": "Brazil"}, {"@type": "Country", "name": "Mexico"}, {"@type": "Country", "name": "Colombia"}, {"@type": "Country", "name": "Argentina"}, {"@type": "Country", "name": "Jamaica"}, {"@type": "Country", "name": "Trinidad and Tobago"}, {"@type": "Country", "name": "France"}, {"@type": "Country", "name": "India"}, {"@type": "Country", "name": "Philippines"}], "directApply": false, "baseSalary": {"@type": "MonetaryAmount", "currency": "USD", "value": {"@type": "QuantitativeValue", "minValue": 80, "maxValue": 115, "unitText": "HOUR"}}}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="afba6a1b-452e-453f-9350-a9ff25c06b3d"></script>

@@ -698,6 +698,16 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
 
 .lead .fresh { display: none; }
 .lead { grid-template-columns: minmax(0, 1fr); }
+/* Field filter: a quiet response to the press */
+.chip { transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+@keyframes chipOn { from { transform: scale(0.97); background-color: var(--surface); color: var(--ink); border-color: var(--line); } }
+.chip.pop { animation: chipOn .24s ease-out; }
+@keyframes gridIn { from { opacity: 0; transform: translateY(6px); } }
+#grid.swap > li { animation: gridIn .3s ease-out both; }
+#grid.swap > li:nth-child(2) { animation-delay: .03s; }
+#grid.swap > li:nth-child(3) { animation-delay: .06s; }
+#grid.swap > li:nth-child(n+4) { animation-delay: .09s; }
+@media (prefers-reduced-motion: reduce) { .chip.pop, #grid.swap > li { animation: none; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org/", "@type": "JobPosting", "title": "Registered Nurse", "description": "<p>For US registered nurses with inpatient experience: review clinical documentation and AI output.<\/p><p>What you do:<\/p><ul><li>Review inpatient documentation such as nursing notes, care plans, orders, lab results and discharge summaries.<\/li><li>Check AI output for clinical accuracy, safety and fit with the care scenario.<\/li><li>Use your bedside judgment to validate and improve the data.<\/li><li>Give feedback on guidelines and edge cases.<\/li><\/ul><p>What you need:<\/p><ul><li>Based in the US and able to practise as a Registered Nurse there.<\/li><li>Recent inpatient bedside RN experience.<\/li><li>Broad clinical exposure across inpatient populations.<\/li><li>Clear written and verbal communication.<\/li><\/ul><p>Good to know:<\/p><ul><li>Contractor role. No AI experience needed.<\/li><\/ul>", "datePosted": "2026-12-14", "validThrough": "2026-12-31", "employmentType": "CONTRACTOR", "hiringOrganization": {"@type": "Organization", "name": "micro1", "sameAs": "https://www.micro1.ai"}, "jobLocationType": "TELECOMMUTE", "applicantLocationRequirements": [{"@type": "Country", "name": "USA"}], "directApply": false, "baseSalary": {"@type": "MonetaryAmount", "currency": "USD", "value": {"@type": "QuantitativeValue", "minValue": 60, "maxValue": 70, "unitText": "HOUR"}}}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="afba6a1b-452e-453f-9350-a9ff25c06b3d"></script>

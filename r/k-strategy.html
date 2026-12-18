@@ -698,6 +698,16 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
 
 .lead .fresh { display: none; }
 .lead { grid-template-columns: minmax(0, 1fr); }
+/* Field filter: a quiet response to the press */
+.chip { transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+@keyframes chipOn { from { transform: scale(0.97); background-color: var(--surface); color: var(--ink); border-color: var(--line); } }
+.chip.pop { animation: chipOn .24s ease-out; }
+@keyframes gridIn { from { opacity: 0; transform: translateY(6px); } }
+#grid.swap > li { animation: gridIn .3s ease-out both; }
+#grid.swap > li:nth-child(2) { animation-delay: .03s; }
+#grid.swap > li:nth-child(3) { animation-delay: .06s; }
+#grid.swap > li:nth-child(n+4) { animation-delay: .09s; }
+@media (prefers-reduced-motion: reduce) { .chip.pop, #grid.swap > li { animation: none; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org/", "@type": "JobPosting", "title": "Business Strategy and Decision-Making Expert", "description": "<p>Judge AI answers on strategy, markets and business decisions.<\/p><p>What you do:<\/p><ul><li>Judge complex strategy and operations scenarios.<\/li><li>Assess markets, competitors and growth plans.<\/li><li>Check AI business recommendations for accuracy and feasibility.<\/li><li>Give feedback grounded in your experience.<\/li><\/ul><p>What you need:<\/p><ul><li>CEO or CSO at a small or mid-sized company, or a senior product leader at a larger one.<\/li><li>Experience making consequential business decisions.<\/li><li>Strong analysis and writing.<\/li><\/ul>", "datePosted": "2026-12-03", "validThrough": "2026-12-31", "employmentType": "CONTRACTOR", "hiringOrganization": {"@type": "Organization", "name": "Mercor", "sameAs": "https://mercor.com"}, "jobLocationType": "TELECOMMUTE", "applicantLocationRequirements": [{"@type": "Country", "name": "USA"}, {"@type": "Country", "name": "United Kingdom"}, {"@type": "Country", "name": "Canada"}, {"@type": "Country", "name": "Nigeria"}, {"@type": "Country", "name": "Kenya"}, {"@type": "Country", "name": "South Africa"}, {"@type": "Country", "name": "Ghana"}, {"@type": "Country", "name": "Brazil"}, {"@type": "Country", "name": "Mexico"}, {"@type": "Country", "name": "Colombia"}, {"@type": "Country", "name": "Argentina"}, {"@type": "Country", "name": "Jamaica"}, {"@type": "Country", "name": "Trinidad and Tobago"}, {"@type": "Country", "name": "France"}, {"@type": "Country", "name": "India"}, {"@type": "Country", "name": "Philippines"}], "directApply": false, "baseSalary": {"@type": "MonetaryAmount", "currency": "USD", "value": {"@type": "QuantitativeValue", "minValue": 200, "maxValue": 200, "unitText": "HOUR"}}}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="afba6a1b-452e-453f-9350-a9ff25c06b3d"></script>
