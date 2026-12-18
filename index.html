@@ -587,6 +587,15 @@ body { overflow-x: clip; overscroll-behavior-x: none; max-width: 100%; }
 .biz .pg-amt, .biz .sumpay .amt { color: var(--lux); }
 .biz .pg-name h3, .biz .pg-count { color: var(--lux); }
 .biz .biz-form input:focus-visible, .biz .biz-form select:focus-visible { outline: 2px solid var(--lux); outline-offset: 1px; }
+
+/* Business page: black header, hero and footer. */
+body.is-biz .top { background: #000000; box-shadow: 0 0 0 100vmax #000000; }
+body.is-biz footer { background: #000000; box-shadow: 0 0 0 100vmax #000000; }
+.biz.rp .rhero::before { background: radial-gradient(55% 120% at 85% 0%, rgba(184, 151, 90, 0.16), transparent 70%), #000000; }
+.biz.rp > .back { color: rgba(255, 255, 255, 0.64); }
+.biz.rp > .back:hover { color: #FFFFFF; }
+.biz.rp .rhero .cat { color: #D9BF8C; }
+.biz.rp .rhero .lede { color: rgba(255, 255, 255, 0.72); }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="afba6a1b-452e-453f-9350-a9ff25c06b3d"></script>
 </head>
@@ -2917,7 +2926,7 @@ function route() {
   const gm = id.startsWith("g-") ? JOBS.filter(x => x.g === id.slice(2) && isLive(x)) : [];
   const gone = !j && !gm.length ? (JOBS.find(x => x.id === id) || (id.startsWith("g-") && GROUPS[id.slice(2)] ? Object.assign({ t: GROUPS[id.slice(2)].t, f: GROUPS[id.slice(2)].f, p: (JOBS.find(x => x.g === id.slice(2)) || {}).p }) : null)) : null;
   const view = j || gm.length || gone ? "role" : id === "about" ? "about" : id === "faq" ? "faq" : id === "legal" ? "legal" : id === "privacy" ? "privacy" : id === "business" ? "business" : "list";
-  for (const v of ["list", "role", "about", "faq", "legal", "privacy", "business"]) $(v + "View").hidden = v !== view;
+  for (const v of ["list", "role", "about", "faq", "legal", "privacy", "business"]) $(v + "View").hidden = v !== view; document.body.classList.toggle("is-biz", view === "business");
   document.querySelectorAll(".nav a").forEach(a => { if (a.dataset.nav === (view === "list" || view === "role" ? "roles" : view)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   if (j || gm.length) { if (j) renderRole(j); else renderGroup(id.slice(2), gm); markSeen(id); window.scrollTo(0, 0); track("View role", id); }
   else if (gone) { renderClosed(gone.t, gone.f, gone.p && PLATFORMS[gone.p] ? PLATFORMS[gone.p].name : ""); window.scrollTo(0, 0); track("View closed role", id); }
