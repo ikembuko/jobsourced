@@ -1,4 +1,4 @@
-JobSourced site package, built 2026-12-21
+JobSourced site package, built 2026-12-28
 
 Upload every file in this folder to the root of the jobsourced.com hosting.
 
