@@ -719,6 +719,283 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
 #grid.swap > li:nth-child(3) { animation-delay: .06s; }
 #grid.swap > li:nth-child(n+4) { animation-delay: .08s; }
 @media (prefers-reduced-motion: reduce) { .chip, #grid { transition: none; } #grid.swap > li { animation: none; } }
+
+/* ---- Motion layer (29 Dec): hero field, page and section transitions, parallax, work showcase, small interactions ---- */
+@view-transition { navigation: auto; }
+@keyframes vtOut { to { opacity: 0; transform: translateY(-18px); } }
+@keyframes vtIn { from { clip-path: inset(100% 0 0 0 round 32px 32px 0 0); transform: translateY(40px); } to { clip-path: inset(0 0 0 0 round 0); } }
+::view-transition-old(root) { animation: vtOut .28s cubic-bezier(.4,0,1,1) both; }
+::view-transition-new(root) { animation: vtIn .56s cubic-bezier(.2,.8,.2,1) both; }
+::view-transition-group(fx-title) { animation-duration: .56s; animation-timing-function: cubic-bezier(.2,.8,.2,1); z-index: 5; }
+::view-transition-old(fx-title), ::view-transition-new(fx-title) { height: 100%; width: auto; }
+.top { view-transition-name: fx-top; }
+::view-transition-group(fx-top) { z-index: 4; }
+
+/* Hero */
+#listView > .lead { padding: 34px 0 74px; }
+#listView > .lead::after { display: none; }
+#listView > .lead .leadtext { transform: translate3d(0, calc(var(--sy, 0) * .22px), 0); opacity: calc(1 - var(--sy, 0) / 620); }
+.lead h1 .ln { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.lead h1 .ln > span { display: block; animation: lnUp .9s cubic-bezier(.2,.8,.2,1) both; }
+.lead h1 .ln:nth-child(2) > span { animation-delay: .09s; }
+@keyframes lnUp { from { transform: translateY(105%); } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.leadtext > p, .leadtext .proof, .leadtext .herobtns { animation: rise .7s .22s cubic-bezier(.2,.8,.2,1) both; }
+.leadtext .proof { animation-delay: .38s; } .leadtext .herobtns { animation-delay: .3s; }
+.herobtns { display: none; }
+.fx-cta { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 12px 22px 12px 24px; border: 0; border-radius: 999px; background: #4AD295; color: #0B1C15; font: 600 16px/1.2 var(--font-text); text-decoration: none; cursor: pointer; transform: translate3d(var(--mx, 0), var(--my, 0), 0); transition: transform .35s cubic-bezier(.2,.8,.2,1), background-color .2s; }
+.fx-cta:hover { background: #7BE3B4; }
+.fx-cta svg { width: 18px; height: 18px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.fx-cta:hover svg { transform: translateY(4px); }
+.fx-text { display: inline-flex; align-items: center; min-height: 48px; padding: 0; border: 0; background: none; color: #FFFFFF; font: 500 16px/1.2 var(--font-text); cursor: pointer; background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-size: 100% 1px; background-position: 100% 34px; transition: background-size .4s cubic-bezier(.2,.8,.2,1); }
+.fx-text:hover { background-size: 0 1px; }
+
+@media (max-width: 760px) { #listView > .lead { padding: 4px 0 46px; } #listView > .lead h1 { text-wrap: pretty; } }
+
+/* The list slides up over the hero as a sheet */
+#listView > .find { position: relative; z-index: 2; margin-top: -54px; padding-top: 30px; }
+#listView > .find::before { content: ""; position: absolute; z-index: -1; top: 0; height: 90px; left: calc(50% - 50vw); width: 100vw; background: #FFFFFF; border-radius: 30px 30px 0 0; }
+@media (max-width: 760px) { #listView > .find { margin-top: -50px; padding-top: 22px; } #listView > .find::before { border-radius: 22px 22px 0 0; } }
+
+/* Small interactions */
+.top .nav a { position: relative; }
+.top .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.top .nav a:not([aria-current]):hover::after { transform: scaleX(1); transform-origin: left; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(74, 210, 149, .5); } 70%, 100% { box-shadow: 0 0 0 9px rgba(74, 210, 149, 0); } }
+.top .status::before { animation: ping 2.4s ease-out infinite; }
+.chip:active, .more:active, .morebtn:active, .btn:active, .apply:active, .fx-cta:active { scale: .96; }
+.chip, .more, .morebtn, .btn, .apply { transition-property: background-color, border-color, color, scale, box-shadow; }
+.chip svg { transition: transform .4s cubic-bezier(.3,1.6,.5,1), color .28s; }
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover svg { transform: rotate(-10deg) scale(1.18); }
+  .card { position: relative; transition: border-color .2s, box-shadow .35s, translate .35s cubic-bezier(.2,.8,.2,1); }
+  .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; background: radial-gradient(260px circle at var(--cx, 50%) var(--cy, 50%), rgba(74, 210, 149, .2), transparent 70%); transition: opacity .3s; }
+  .card:hover { translate: 0 -5px; box-shadow: 0 22px 44px rgba(19, 32, 27, .13); }
+  .card:hover::after { opacity: 1; }
+}
+.fx-pre { opacity: 0; transform: translateY(34px); }
+.fx-go { transition: opacity .7s cubic-bezier(.2,.8,.2,1) var(--dl, 0s), transform .8s cubic-bezier(.2,.8,.2,1) var(--dl, 0s) !important; }
+@supports (interpolate-size: allow-keywords) {
+  .info-faq, .bz-faq { interpolate-size: allow-keywords; }
+  .info-faq details::details-content, .bz-faq details::details-content { block-size: 0; overflow: clip; transition: block-size .35s cubic-bezier(.2,.8,.2,1), content-visibility .35s allow-discrete; }
+  .info-faq details[open]::details-content, .bz-faq details[open]::details-content { block-size: auto; }
+}
+.info-faq summary::after { transition: transform .35s; } .info-faq details[open] summary::after { transform: rotate(180deg); }
+.sustatus.pop { animation: rise .4s cubic-bezier(.2,.8,.2,1); }
+.shico { transition: scale .3s cubic-bezier(.3,1.6,.5,1), background-color .2s; } .shico:hover { scale: 1.1; }
+.fx-cur { position: fixed; z-index: 60; left: 0; top: 0; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; display: grid; place-items: center; text-align: center; background: #FFFFFF; color: #0B1C15; font: 600 14px/1.15 var(--font-text); pointer-events: none; opacity: 0; scale: .3; transition: opacity .2s, scale .35s cubic-bezier(.3,1.4,.5,1); }
+.fx-cur.on { opacity: 1; scale: 1; }
+
+/* The work: showcase */
+.work { position: relative; margin: 34px 0 6px calc(50% - 50vw); width: 100vw; color: #FFFFFF; }
+.workpin { background: var(--ink); overflow: hidden; padding: 56px 0 60px; }
+.workhead { max-width: 1140px; margin: 0 auto 26px; padding: 0 20px; display: flex; justify-content: space-between; align-items: end; gap: 12px 40px; flex-wrap: wrap; }
+.workhead h2 { font: 700 clamp(28px, 4vw, 46px)/1.04 var(--font-display); letter-spacing: -.03em; max-width: 16ch; }
+.workhead p { color: rgba(255, 255, 255, .72); max-width: 40ch; }
+.track { list-style: none; margin: 0; padding: 0 20px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 20px; scrollbar-width: none; }
+.track::-webkit-scrollbar { display: none; }
+.wk { position: relative; flex: 0 0 min(86vw, 420px); scroll-snap-align: start; display: grid; grid-template-rows: minmax(330px, auto) auto; gap: 20px; overflow: hidden; padding: 18px 18px 22px; border-radius: 26px; color: var(--ink); background: var(--g); }
+.wk.dk { color: #FFFFFF; }
+.wktext { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.wktext h3 { font: 700 25px/1.08 var(--font-display); letter-spacing: -.02em; }
+.wktext p { font-size: 16px; line-height: 1.45; opacity: .84; }
+.wkgo { margin-top: 8px; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 10px 20px; border-radius: 999px; border: 0; background: var(--ink); color: #FFFFFF; font: 600 15px/1.2 var(--font-text); cursor: pointer; }
+.wk.dk .wkgo { background: #FFFFFF; color: var(--ink); }
+.wkgo svg { width: 16px; height: 16px; transition: transform .35s cubic-bezier(.2,.8,.2,1); } .wkgo:hover svg { transform: translateX(5px); }
+.scene { position: relative; min-width: 0; display: grid; place-items: center; }
+.win { position: relative; width: 100%; max-width: 480px; border-radius: 16px; background: #FFFFFF; color: var(--ink); padding: 16px; font-size: 14px; line-height: 1.4; box-shadow: 0 24px 50px rgba(8, 24, 17, .22); }
+.win p { margin: 0; }
+.ask { display: inline-block; padding: 9px 13px; border-radius: 14px 14px 14px 4px; background: #E7F4EC; margin-bottom: 12px !important; }
+.ans { position: relative; padding: 11px 13px; border: 1.5px solid var(--line); border-radius: 12px; }
+.ans + .ans { margin-top: 8px; }
+.ans.ok { border-color: var(--live); background: #F1FAF4; }
+.tag { display: inline-flex; align-items: center; gap: 6px; margin-top: 7px; padding: 3px 9px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--live); color: #FFFFFF; }
+.tag.no { background: #A3341F; }
+.code { font: 13px/1.75 ui-monospace, SFMono-Regular, Menlo, monospace; background: #101A16; color: #D9EBE1; white-space: pre; overflow: hidden; }
+.code em { display: block; font-style: normal; margin: 0 -16px; padding: 0 16px; background: rgba(255, 138, 108, .24); }
+.code .tag, .doc .tag { font-family: var(--font-text); white-space: normal; }
+.doc mark { background: linear-gradient(#FBD9A8, #FBD9A8) 0 0 / 100% 100% no-repeat; color: inherit; border-radius: 3px; padding: 0 2px; }
+.doc h4 { margin: 0 0 4px; font: 600 14px/1.3 var(--font-text); color: var(--muted); }
+.doc p + h4 { margin-top: 12px; }
+.phone { position: relative; width: 158px; height: 292px; border-radius: 28px; background: #0B1310; padding: 8px; box-shadow: 0 26px 50px rgba(8, 24, 17, .4); }
+.phone svg { width: 100%; height: 100%; border-radius: 21px; display: block; }
+.rec { position: absolute; left: 18px; top: 20px; display: flex; gap: 6px; align-items: center; padding: 3px 9px; border-radius: 999px; background: rgba(0, 0, 0, .55); color: #FFFFFF; font-size: 13px; font-variant-numeric: tabular-nums; }
+.rec::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #FF5A45; }
+.wk.on .s1, .wk.on .s2, .wk.on .s3 { animation: rise .55s cubic-bezier(.2,.8,.2,1) backwards; }
+.wk.on .s1 { animation-delay: .25s; } .wk.on .s2 { animation-delay: .75s; } .wk.on .s3 { animation-delay: 1.35s; }
+.wk.on mark { animation: hl .6s 1s ease-out backwards; } @keyframes hl { from { background-size: 0 100%; } }
+.wk.on .rec::before { animation: blink 1.1s steps(2, jump-none) infinite; } @keyframes blink { to { opacity: .2; } }
+.wk.on .cloth { animation: wipe 2.2s ease-in-out infinite alternate; } @keyframes wipe { from { transform: translate(-16px, 7px) rotate(-6deg); } to { transform: translate(20px, -5px) rotate(5deg); } }
+.worknote { max-width: 1140px; margin: 18px auto 0; padding: 0 20px; font-size: 14px; color: rgba(255, 255, 255, .62); }
+@media (min-width: 901px) {
+  .wk { flex: 0 0 min(78vw, 900px); grid-template-rows: 1fr; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 44px; align-items: center; height: min(420px, 56vh); padding: 34px 44px; }
+  .wktext h3 { font-size: 38px; line-height: 1.02; } .wktext { gap: 12px; } .wktext p { font-size: 17px; }
+  .phone { width: 176px; height: 326px; }
+  .track { gap: 22px; padding: 0 max(20px, calc(50vw - 550px)); scroll-padding: 0 max(20px, calc(50vw - 550px)); }
+}
+/* Pinned: vertical scroll moves the panels sideways */
+.work.pin { height: var(--h); }
+.work.pin .workpin { position: sticky; top: 0; height: 100vh; overflow: clip; display: flex; flex-direction: column; justify-content: center; padding: 0; clip-path: inset(0 calc((1 - var(--open, 1)) * 4%) round calc((1 - var(--open, 1)) * 48px)); }
+.work.pin .track { overflow: visible; width: max-content; transform: translate3d(var(--x, 0px), 0, 0); will-change: transform; }
+.work.pin .scene { transform: translate3d(calc(var(--c, 0) * 70px), 0, 0); }
+.work.pin .wktext { transform: translate3d(calc(var(--c, 0) * -30px), 0, 0); }
+.workhead, .worknote { width: 100%; }
+
+/* Alerts and steps */
+.alerts { border-radius: 26px; scale: calc(.94 + .06 * var(--open, 1)); background: #0E5A43; padding: clamp(24px, 4vw, 48px); }
+.alerts h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.05; }
+.how { gap: 26px; padding-block: 26px 44px; }
+.how h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.03em; line-height: 1.05; }
+.how ol { position: relative; padding-top: 28px; }
+.how ol::before, .how ol::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--line); }
+.how ol::after { background: var(--live); transform: scaleX(var(--open, 1)); transform-origin: left; }
+.how li { grid-template-columns: 52px minmax(0, 1fr); } .how li::before { font-size: 44px; line-height: .95; letter-spacing: -.04em; }
+.how h3 { font-size: 18px; }
+footer .fcols { transform: translate3d(0, calc((1 - var(--open, 1)) * -60px), 0); }
+@media (max-width: 760px) { .how ol { padding: 4px 0 4px 20px; } .how ol::before, .how ol::after { right: auto; bottom: 0; width: 2px; height: auto; } .how ol::after { transform: scaleY(var(--open, 1)); transform-origin: top; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } .fx-pre { opacity: 1; transform: none; } .fx-cta, .card:hover, .shico:hover { transform: none; translate: none; scale: none; } }
+@media print { .fx-pre { opacity: 1; transform: none; } }
+
+/* ---- Premium pass (29 Dec) ---- */
+:root { --night: #070B09; --gold: #D9C79E; }
+.top, footer { background: var(--night); box-shadow: 0 0 0 100vmax var(--night); }
+.brand, .top .nav a { letter-spacing: -.005em; } .top .brand { font-weight: 600; }
+.top .nav a[aria-current="page"] { box-shadow: 0 1px 0 var(--gold); } .top .nav a::after { height: 1px; }
+.wrap:has(> #listView:not([hidden])) > .top { background: none; box-shadow: none; position: relative; z-index: 3; }
+#listView > .lead::before { top: -160px; background: radial-gradient(70% 90% at 82% 30%, rgba(20, 92, 66, .55), transparent 70%), var(--night); }
+h1, .rp .rhero h1, .rp h1 { font-weight: 500; letter-spacing: -.035em; }
+#listView > .lead h1 { font-weight: 500; }
+.fx-cta { background: #FFFFFF; color: #0A0F0D; padding: 14px 24px 14px 28px; min-height: 54px; } .fx-cta:hover { background: var(--gold); }
+.fx-text { min-height: 54px; color: rgba(255, 255, 255, .86); background-position: 100% 37px; }
+@media (min-width: 901px) {
+  #listView > .lead { display: flex; flex-direction: column; justify-content: flex-end; min-height: max(520px, min(780px, calc(100vh - 96px))); padding: 40px 0 78px; }
+  #listView > .lead .leadtext { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 30px 40px; align-items: end; width: 100%; }
+  #listView > .lead h1 { grid-column: 1 / -1; max-width: none; font-size: min(6.1vw, 80px); line-height: 1.02; letter-spacing: -.045em; white-space: nowrap; }
+  #listView > .lead .leadtext > p { font-size: 19px; line-height: 1.5; max-width: 46ch; }
+  .herobtns { display: flex; gap: 28px; }
+  #listView > .lead .proof { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 26px 0 0; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .16); }
+  #listView > .lead .proof > div { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 12px; }
+  #listView > .lead .proof dd { font: 500 30px/1 var(--font-display); letter-spacing: -.03em; } #listView > .lead .proof dt { font-size: 15px; }
+}
+@media (max-width: 760px) { #listView > .lead h1 { font-size: clamp(31px, 9vw, 38px); line-height: 1.04; } #listView > .lead { padding: 26px 0 54px; } }
+
+/* Cards and filters: more air, lighter type */
+.card { border-radius: 20px; padding: 26px; gap: 20px; border-color: #E9E7E1; box-shadow: none; }
+.card h2 { font-weight: 600; font-size: 20px; line-height: 1.2; letter-spacing: -.022em; }
+.card .amt { font-weight: 500; font-size: 28px; letter-spacing: -.035em; }
+.card .side { padding-top: 20px; border-top-color: #EFEDE7; }
+.more { padding: 10px 20px; border-color: #D5D2C8; }
+.grid { gap: 18px; }
+.new.hd { background: var(--night); color: var(--gold); }
+.chip { border-color: #E3E1DA; } .chip[aria-pressed="true"] { background: var(--night); border-color: var(--night); }
+.morebtn { border-radius: 999px; padding-inline: 30px; }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { translate: 0 -3px; border-color: #CFC4A6; box-shadow: 0 30px 60px -20px rgba(7, 11, 9, .2); }
+  .card::after { background: radial-gradient(320px circle at var(--cx, 50%) var(--cy, 50%), rgba(217, 199, 158, .2), transparent 72%); }
+}
+@media (max-width: 760px) { .card { padding: 22px; } }
+
+/* Showcase: one material, lit differently in each panel */
+.workpin { background: var(--night); }
+.workhead h2, .how h2, .alerts h2 { font-weight: 500; letter-spacing: -.04em; }
+.workhead h2 { font-size: clamp(32px, 4.8vw, 62px); line-height: 1; }
+.workhead p { font-size: 17px; }
+.wk, .wk.dk { color: #FFFFFF; border: 1px solid rgba(255, 255, 255, .1); background: var(--g); border-radius: 28px; }
+.wktext h3 { font-weight: 500; letter-spacing: -.035em; } .wktext p { opacity: 1; color: rgba(255, 255, 255, .72); }
+.wkgo, .wk.dk .wkgo { background: #FFFFFF; color: #0A0F0D; transition: background-color .2s; } .wkgo:hover, .wk.dk .wkgo:hover { background: var(--gold); }
+.win { border-radius: 18px; padding: 22px; font-size: 15px; box-shadow: 0 50px 90px -20px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .08); }
+.win.code { font-size: 13.5px; background: #0B100E; } .code em { margin: 0 -22px; padding: 0 22px; background: rgba(217, 199, 158, .16); }
+.ask { background: #F1EFE9; } .ans { border-width: 1px; border-color: #E6E3DB; } .ans.ok { border-color: #0E5A43; background: #F4F8F5; }
+.tag { background: #0E5A43; padding: 4px 11px; margin-top: 10px; } .tag.no { background: #F6E7E1; color: #8A2C1A; } .code .tag.no { background: var(--gold); color: #15110A; }
+.doc mark { background-image: linear-gradient(#EFE3C4, #EFE3C4); }
+.fx-cur { background: var(--gold); }
+@media (min-width: 901px) { .wk { height: min(500px, 60vh); padding: 40px 56px; } .wktext h3 { font-size: 46px; line-height: 1; } .workhead { margin-bottom: 34px; flex-wrap: nowrap; } .workhead p { flex: 0 0 360px; padding-bottom: 6px; } }
+
+/* Alerts, steps, role pages */
+.alerts { border-radius: 28px; background: radial-gradient(70% 140% at 88% 0, #135B43, transparent 70%), var(--night); }
+.how li::before { font-weight: 400; color: var(--ink); } .how ol::after { height: 1px; background: var(--ink); } .how ol::before { height: 1px; } .how h3 { font-weight: 600; }
+.rp:not(.biz) .rhero::before { background: radial-gradient(60% 130% at 84% 0, rgba(22, 100, 72, .62), transparent 70%), var(--night); }
+.rp .sum .amt, .rp .sum .pay strong { font-weight: 500; }
+@media (max-width: 760px) { .how ol::before, .how ol::after { width: 1px; height: auto; } }
+.wktext { position: relative; z-index: 1; } .lead .leadtext > p, .alerts p, .how li p { text-wrap: pretty; }
+
+/* Plain and quiet (29 Dec): no effects behind the headline, white page, job boxes with their own edge and fill */
+:root { --night: #0B0F0D; --muted: #4C5751; }
+#listView > .lead::before { top: -160px; background: var(--night); }
+@media (min-width: 901px) {
+  #listView > .lead { min-height: 0; padding: 44px 0 78px; }
+  #listView > .lead h1 { font-size: min(5vw, 60px); line-height: 1.06; letter-spacing: -.04em; }
+  #listView > .lead .leadtext { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  #listView > .lead .leadtext > p { font-size: 18px; max-width: 62ch; }
+  #listView > .lead .proof { display: flex; gap: 40px; margin: 10px 0 0; padding: 0; border: 0; }
+  #listView > .lead .proof dd { font-size: 20px; } #listView > .lead .proof > div { gap: 9px; }
+}
+.rp:not(.biz) .rhero::before, .alerts { background: var(--night); }
+.card { background: #F6F7F6; border-color: #CDD2CF; box-shadow: none; }
+.card .meta .cat, .card .where > span, .card .src { color: var(--muted); }
+.card .side { border-top-color: #DADEDB; }
+.card .new:not(.hd):not(.ww) { background: #E4E8E5; }
+.card .more { background: var(--night); border-color: var(--night); color: #FFFFFF; }
+.card:hover .more, .card .more:hover { background: #0E5A43; border-color: #0E5A43; }
+.chip, .find input[type="search"], .find select { border-color: #C3C9C5; }
+@media (hover: hover) and (pointer: fine) { .card::after { display: none; } .card:hover { background: #FFFFFF; border-color: var(--night); box-shadow: 0 18px 36px -18px rgba(7, 11, 9, .3); } }
+
+/* Job seekers get green; black belongs to the business page (29 Dec) */
+:root { --night: #0F3D2E; --biz: #121314; }
+.chip[aria-pressed="true"], .new.hd { background: var(--night); border-color: var(--night); }
+.card .more, .rp:not(.biz) .apply { background: var(--night); border-color: var(--night); }
+.card:hover .more, .card .more:hover, .rp:not(.biz) .apply:hover { background: #17624A; border-color: #17624A; }
+.wkgo, .wk.dk .wkgo { color: #0F3D2E; }
+.win.code { background: #0A2119; }
+#listView > .lead .leadtext > p, .workhead p, .wktext p, .alerts p { color: rgba(255, 255, 255, .82); }
+#listView > .lead .proof dt, .worknote, footer .copy { color: rgba(255, 255, 255, .74); }
+body.is-biz .chip[aria-pressed="true"] { background: var(--biz); }
+
+/* The original JobSourced deep green, restored exactly (29 Dec) */
+:root { --night: #13201B; }
+#listView > .lead::before { top: 0; margin-top: -27px; background: radial-gradient(60% 90% at 78% 0%, rgba(23, 135, 92, 0.42), transparent 70%), radial-gradient(45% 70% at 8% 100%, rgba(74, 210, 149, 0.16), transparent 70%), linear-gradient(180deg, #13201B 0%, #0F2E24 100%); }
+.wrap:has(> #listView:not([hidden])) > .top { background: var(--night); box-shadow: 0 0 0 100vmax var(--night); }
+.rp:not(.biz) .rhero::before { background: radial-gradient(60% 120% at 82% 0%, rgba(23, 135, 92, 0.40), transparent 70%), radial-gradient(40% 90% at 6% 100%, rgba(74, 210, 149, 0.14), transparent 70%), linear-gradient(180deg, #13201B 0%, #0F2E24 100%); }
+.top .nav a[aria-current="page"] { box-shadow: 0 1px 0 #FFFFFF; } body.is-biz .top .nav a[aria-current="page"] { box-shadow: 0 1px 0 var(--gold); }
+.card:hover .more, .card .more:hover, .rp:not(.biz) .apply:hover { background: #0E5A43; border-color: #0E5A43; }
+.wkgo, .wk.dk .wkgo { color: var(--ink); }
+
+/* One button colour: green at rest, a shade darker only under the pointer. Pointing at the box does not change it. */
+.card .more, .card:hover .more, .rp:not(.biz) .apply { background: #0E5A43; border-color: #0E5A43; color: #FFFFFF; }
+.card .more:hover, .rp:not(.biz) .apply:hover { background: #0B4735; border-color: #0B4735; }
+
+/* Touch screens: nothing stays highlighted after a tap; the button dips while it is pressed */
+@media (hover: none) {
+  .card:hover { border-color: #CDD2CF; box-shadow: none; }
+  .card .more:hover, .rp:not(.biz) .apply:hover { background: #0E5A43; border-color: #0E5A43; }
+  .card .more:active, .rp:not(.biz) .apply:active { background: #0B4735; border-color: #0B4735; }
+}
+@media (max-width: 760px) {
+  #listView > .lead { padding: 14px 0 48px; } #listView > .lead h1 { font-size: clamp(27px, 7.7vw, 32px); }
+  .card .more { min-height: 46px; display: inline-flex; align-items: center; padding-inline: 22px; }
+}
+
+/* The whole box opens the job, so the box shows the highlight and the button keeps its colour */
+.card { position: relative; } .card .more { position: static; } .card .more:hover { background: #0E5A43; border-color: #0E5A43; } .card .more:active { background: #0B4735; border-color: #0B4735; }
+.card:active { scale: 1; }
+/* No scaling here: it would shrink the clickable area to the button while the box is being pressed, and lose the tap */
+.card .more, .card .more:active { scale: none; transform: none; transition-property: background-color, border-color; }
+
+/* Job, About and FAQ pages: one palette, the same boxes and type as the home page. Gold stays on the business page. */
+.new.hd { color: #FFFFFF; }
+.rp:not(.biz) > .back { color: rgba(255, 255, 255, .8); text-decoration: none; } .rp:not(.biz) > .back:hover { color: #FFFFFF; text-decoration: underline; text-underline-offset: 4px; }
+.rp:not(.biz) .rhero .meta { gap: 12px; align-items: center; }
+.rp:not(.biz) .rhero .meta .new { color: #FFFFFF; background: rgba(255, 255, 255, .15); box-shadow: none; padding: 4px 12px; font-size: 13px; }
+.rp:not(.biz) .rhero .meta .cat { color: rgba(255, 255, 255, .8); background: none; box-shadow: none; padding: 0; font-size: 14px; font-weight: 500; }
+.rp:not(.biz) .rhero .lede { color: rgba(255, 255, 255, .82); }
+.rp:not(.biz) .rmain, .rp:not(.biz) .sum { border: 1px solid #CDD2CF; border-radius: 20px; box-shadow: none; }
+.rp:not(.biz) .sum::before { display: none; }
+.rp:not(.biz):not(.info) .rmain > section > h2 { font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -.03em; }
+.rp:not(.biz) .similar > h2 { font-weight: 500; font-size: clamp(26px, 3vw, 34px); letter-spacing: -.035em; line-height: 1.1; margin-bottom: 6px; }
+.rp:not(.biz) .rmain ul:not(.versions) > li::before { background: var(--ink); opacity: .45; }
+.rp:not(.biz) .steps > li::before { color: var(--ink); }
+.rp:not(.biz) .vidplay { background: #F6F7F6; border-color: #CDD2CF; border-radius: 14px; }
+.shico { border-color: #CDD2CF; border-radius: 50%; }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="afba6a1b-452e-453f-9350-a9ff25c06b3d"></script>
 </head>
@@ -736,7 +1013,7 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
     </nav>
     <span class="status" id="stamp"></span>
   </header>
-<main class="view"><article class="rp"><a class="back" href="/">← All roles</a><header class="rhero"><p class="meta"><span class="new closed">Closed</span><span class="cat">Defence and national security</span></p><h1>Military Analysis Expert: Polish Speaking</h1><p class="lede">This role is no longer on JobSourced. micro1 may have filled it or stopped taking applications. The roles below are open now.</p><p><a class="apply" href="/">See all open roles</a></p></header><section class="similar"><h2>Open roles like this</h2><ul class="grid"><li class="card"><div class="main"><p class="meta"><span class="new reg">13 countries</span><span class="cat">General, any background</span><span class="seen">Viewed</span></p><h2>Paid Video Recording</h2><p class="where"><span>13 versions:</span> South Africa, India, Thailand and 10 more</p><p class="where"><span>Needs:</span> An iPhone 15 or newer, and access to a Mac</p><p class="src">On micro1. Posted 11 Dec</p></div><div class="side"><p class="pay"><span class="amt">$24–165</span><span class="per">per hour</span></p><a class="more" href="/r/g-video-rec.html" aria-label="View role: Paid Video Recording">View role</a></div></li><li class="card"><div class="main"><p class="meta"><span class="new reg">18 countries</span><span class="cat">General, any background</span><span class="seen">Viewed</span></p><h2>Video Data Collector (Insta360 X5 or X6)</h2><p class="where"><span>Based in:</span> India, Thailand, Indonesia, Malaysia, Korea, Japan, Taiwan, Singapore, Spain, Italy, United Kingdom, Germany, France, Mexico, United States, Canada, Australia or Brazil</p><p class="where"><span>Needs:</span> An Insta360 X5 or X6 camera and a head mount</p><p class="src">On micro1. Posted 11 Dec</p></div><div class="side"><p class="pay"><span class="amt">$10–30</span><span class="per">per hour</span></p><a class="more" href="/r/m-video-x5.html" aria-label="View role: Video Data Collector (Insta360 X5 or X6)">View role</a></div></li><li class="card"><div class="main"><p class="meta"><span class="new ww">Open worldwide</span><span class="cat">General, any background</span><span class="seen">Viewed</span></p><h2>AI Quality Analyst (Japanese)</h2><p class="where"><span>Based in:</span> Remote</p><p class="where"><span>Needs:</span> Strong written Japanese</p><p class="src">On Turing. Open 24 Dec</p></div><div class="side"><p class="pay"><span class="amt">$15</span><span class="per">per hour</span></p><a class="more" href="/r/u-ja-quality.html" aria-label="View role: AI Quality Analyst (Japanese)">View role</a></div></li></ul></section></article></main>
+<main class="view"><article class="rp"><a class="back" href="/">← All roles</a><header class="rhero"><p class="meta"><span class="new closed">Closed</span><span class="cat">Defence and national security</span></p><h1>Military Analysis Expert: Polish Speaking</h1><p class="lede">This role is no longer on JobSourced. micro1 may have filled it or stopped taking applications. The roles below are open now.</p><p><a class="apply" href="/">See all open roles</a></p></header><section class="similar"><h2>Open roles like this</h2><ul class="grid"><li class="card"><div class="main"><p class="meta"><span class="new">New</span><span class="new reg">France only</span><span class="cat">General, any background</span><span class="seen">Viewed</span></p><h2>Video Data Collector (Insta360 X5 or X6, France)</h2><p class="where"><span>Based in:</span> France, 50 openings</p><p class="where"><span>Needs:</span> An Insta360 X5 or X6 camera and a compatible head mount</p><p class="src">On micro1. Posted 28 Dec</p></div><div class="side"><p class="pay"><span class="amt">$19–20</span><span class="per">per hour</span></p><a class="more" href="/r/m-video-x5-fr.html" aria-label="View role: Video Data Collector (Insta360 X5 or X6, France)">View role</a></div></li><li class="card"><div class="main"><p class="meta"><span class="new reg">13 countries</span><span class="cat">General, any background</span><span class="seen">Viewed</span></p><h2>Paid Video Recording</h2><p class="where"><span>13 versions:</span> South Africa, India, Thailand and 10 more</p><p class="where"><span>Needs:</span> An iPhone 15 or newer, and access to a Mac</p><p class="src">On micro1. Posted 11 Dec</p></div><div class="side"><p class="pay"><span class="amt">$24–165</span><span class="per">per hour</span></p><a class="more" href="/r/g-video-rec.html" aria-label="View role: Paid Video Recording">View role</a></div></li><li class="card"><div class="main"><p class="meta"><span class="new reg">18 countries</span><span class="cat">General, any background</span><span class="seen">Viewed</span></p><h2>Video Data Collector (Insta360 X5 or X6)</h2><p class="where"><span>Based in:</span> India, Thailand, Indonesia, Malaysia, Korea, Japan, Taiwan, Singapore, Spain, Italy, United Kingdom, Germany, France, Mexico, United States, Canada, Australia or Brazil</p><p class="where"><span>Needs:</span> An Insta360 X5 or X6 camera and a head mount</p><p class="src">On micro1. Posted 11 Dec</p></div><div class="side"><p class="pay"><span class="amt">$10–30</span><span class="per">per hour</span></p><a class="more" href="/r/m-video-x5.html" aria-label="View role: Video Data Collector (Insta360 X5 or X6)">View role</a></div></li></ul></section></article></main>
 <footer>
     <div class="fcols">
       <div class="fbrand">
@@ -799,5 +1076,94 @@ body.is-biz footer { background: #121314; box-shadow: 0 0 0 100vmax #121314; }
   }, true);
 })();
 /*END APPLYGATE*/</script>
+<script id="fx">
+/* Motion layer. Runs on the board and on the role pages. Skipped when the visitor asks for less motion. */
+{
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, bot = navigator.webdriver, fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const el = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)], root = document.documentElement;
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const lead = el(".lead"), work = el("#work"), track = el("#track"), board = typeof JOBS !== "undefined" && !!lead;
+  const smooth = calm ? "auto" : "smooth";
+
+  if (board) {
+    const go = f => { const c = all(".chip").find(x => x.dataset.field === f); if (c) c.click(); el(".find").scrollIntoView({ behavior: smooth, block: "start" }); };
+    const cta = el("#heroGo"); if (cta) cta.addEventListener("click", () => el(".find").scrollIntoView({ behavior: smooth, block: "start" }));
+    const see = el("#heroWork"); if (see) see.addEventListener("click", () => work.scrollIntoView({ behavior: smooth, block: "start" }));
+    // Each panel opens its field in the list, with the number of roles the list shows for it.
+    const counts = () => all(".wk").forEach(w => {
+      const c = all(".chip").find(x => x.dataset.field === w.dataset.go), n = c ? +c.querySelector(".n").textContent : 0;
+      let b = w.querySelector(".wkgo"); if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "wkgo"; w.querySelector(".wktext").append(b); b.addEventListener("click", () => go(w.dataset.go)); }
+      b.hidden = !n; const h = "See " + n + (n === 1 ? " role" : " roles"); if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h + arrow; }
+    });
+    counts(); new MutationObserver(counts).observe(el("#chips"), { childList: true, subtree: true, characterData: true });
+  }
+
+  if (!calm && !bot) {
+    // Reveal: only things below the first screen wait, and each shows just before it is reached.
+    const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); const t = e.target; t.classList.add("fx-go"); t.classList.remove("fx-pre"); setTimeout(() => t.classList.remove("fx-go"), 1300); }), { rootMargin: "0px 0px 6% 0px" });
+    const reveal = list => list.forEach((t, i) => { if (t.getBoundingClientRect().top < innerHeight * .96) return; t.style.setProperty("--dl", (i % 3) * .07 + "s"); t.classList.add("fx-pre"); io.observe(t); });
+    if (board) { const g = el("#grid"); let had = 0; const run = () => { const c = [...g.children]; reveal(c.slice(g.classList.contains("swap") || c.length <= had ? 0 : had)); had = c.length; }; run(); new MutationObserver(run).observe(g, { childList: true }); reveal(all(".how li")); }
+    const rolePage = () => reveal(all(".rp .rmain > *, .rp .sim li, .rp .similar li"));
+    if (!board) rolePage(); else window.fxRole = rolePage;
+
+    // Figures count up once.
+    const n = el("#pRoles"), end = n ? +n.textContent : 0;
+    if (end > 9) { const t0 = performance.now(); const step = t => { const k = clamp((t - t0 - 350) / 1000, 0, 1); n.textContent = k < 1 ? Math.round(end * (1 - (1 - k) ** 3)) : end; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+
+    // Scroll: one reader drives parallax, the pinned showcase and the section openings.
+    const pinOn = () => { if (!work) return; const on = innerWidth > 900 && innerHeight > 620; work.classList.toggle("pin", on); if (on) { const d = track.scrollWidth - innerWidth; work._d = d; work.style.setProperty("--h", Math.round(d * .85 + innerHeight) + "px"); track.scrollLeft = 0; } else { track.style.removeProperty("--x"); all(".wk").forEach(w => w.style.removeProperty("--c")); } };
+    let tick = 0, idle = 0;
+    const paint = () => {
+      tick = 0; const y = scrollY, h = innerHeight;
+      if (lead && y < 900) { lead.style.setProperty("--sy", y); lead.classList.add("scrolling"); clearTimeout(idle); idle = setTimeout(() => lead.classList.remove("scrolling"), 160); }
+      if (work && work.classList.contains("pin")) { const r = work.getBoundingClientRect(); if (r.top < h && r.bottom > 0) {
+        const p = clamp(-r.top / (r.height - h), 0, 1); track.style.setProperty("--x", -p * work._d + "px"); el(".workpin").style.setProperty("--open", clamp(1 - r.top / (h * .7), 0, 1));
+        all(".wk").forEach(w => { const q = w.getBoundingClientRect(); w.style.setProperty("--c", clamp((q.left + q.width / 2 - innerWidth / 2) / innerWidth, -1, 1).toFixed(3)); }); } }
+      [[".alerts", .6], [".how ol", .75], ["footer", .7]].forEach(([s, k]) => { const e = el(s); if (!e) return; const r = e.getBoundingClientRect(); if (r.top < h * 1.3 && r.bottom > -h) e.style.setProperty("--open", s === "footer" ? clamp((h - r.top) / Math.min(r.height, h), 0, 1) : clamp((h - r.top) / (h * k), 0, 1)); });
+    };
+    const ask = () => { if (!tick) tick = requestAnimationFrame(paint); };
+    pinOn(); paint(); addEventListener("scroll", ask, { passive: true }); addEventListener("resize", () => { pinOn(); ask(); }); if (document.fonts) document.fonts.ready.then(() => { pinOn(); ask(); });
+    window.fxPaint = () => { pinOn(); paint(); };
+
+    if (work) {
+      // Tabbing to a panel's button brings that panel into view.
+      track.addEventListener("focusin", e => { const w = e.target.closest(".wk"); if (!w || !work.classList.contains("pin") || !e.target.matches(":focus-visible")) return; const k = clamp((w.offsetLeft - (innerWidth - w.offsetWidth) / 2) / work._d, 0, 1); scrollTo({ top: work.getBoundingClientRect().top + scrollY + k * (work.offsetHeight - innerHeight), behavior: "smooth" }); });
+      const play = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("on", e.isIntersecting)), { threshold: .45 }); all(".wk").forEach(w => play.observe(w));
+      let s = 12; setInterval(() => { const w = el(".wk:last-child"); if (w.classList.contains("on") && !document.hidden) { s = s % 59 + 1; el("#recT").textContent = "0:" + String(s).padStart(2, "0"); } }, 1000);
+    }
+
+    if (fine) {
+      document.addEventListener("pointermove", e => { const k = e.target.closest && e.target.closest(".card"); if (k) { const r = k.getBoundingClientRect(); k.style.setProperty("--cx", e.clientX - r.left + "px"); k.style.setProperty("--cy", e.clientY - r.top + "px"); } }, { passive: true });
+      all(".fx-cta").forEach(b => { b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.setProperty("--mx", (e.clientX - r.left - r.width / 2) * .22 + "px"); b.style.setProperty("--my", (e.clientY - r.top - r.height / 2) * .3 + "px"); }); b.addEventListener("pointerleave", () => { b.style.setProperty("--mx", "0px"); b.style.setProperty("--my", "0px"); }); });
+      if (work) { const cur = document.createElement("div"); cur.className = "fx-cur"; cur.setAttribute("aria-hidden", "true"); document.body.append(cur); let x = 0, y = 0, cx = 0, cy = 0, on = false; const move = () => { cx += (x - cx) * .2; cy += (y - cy) * .2; cur.style.transform = "translate3d(" + cx + "px," + cy + "px,0)"; if (on) requestAnimationFrame(move); };
+        const hide = () => { on = false; cur.classList.remove("on"); };
+        track.addEventListener("pointermove", e => { const w = e.target.closest(".scene"); x = e.clientX; y = e.clientY; if (!w || w.closest(".wk").querySelector(".wkgo[hidden]")) return hide(); if (!on) { on = true; cx = x; cy = y; cur.textContent = "See roles"; cur.classList.add("on"); move(); } });
+        track.addEventListener("pointerleave", hide); addEventListener("scroll", hide, { passive: true });
+        all(".wk .scene").forEach(s => s.addEventListener("click", () => { const b = s.parentElement.querySelector(".wkgo"); if (b && !b.hidden) b.click(); })); }
+    }
+    const st = el("#suStatus"); if (st) new MutationObserver(() => { st.classList.remove("pop"); void st.offsetWidth; st.classList.add("pop"); }).observe(st, { childList: true });
+  }
+
+  // Page transitions inside the board: the tapped job title travels to the top of its page, and back again.
+  if (board) {
+    let from = "", prev = location.hash.slice(1);
+    const name = (e, v) => { if (e) e.style.viewTransitionName = v; };
+    const titleOf = id => { const a = all('#grid a[href="#' + CSS.escape(id) + '"]').find(x => { const r = x.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }); return a ? (a.closest(".card") ? a.closest(".card").querySelector("h2, h3") : a) : null; };
+    window.fxGo = () => {
+      const id = decodeURIComponent(location.hash.slice(1)), old = prev; prev = id;
+      const after = () => { if (window.fxRole) window.fxRole(); if (window.fxPaint) window.fxPaint(); };
+      if (calm || bot || document.hidden || !document.startViewTransition) { route(); after(); return; }
+      const a = !el("#listView").hidden ? titleOf(id) : !el("#roleView").hidden ? el("#roleView h1") : null; let b = null; name(a, "fx-title");
+      const t = document.startViewTransition(() => {
+        name(a, ""); route();
+        if (!el("#listView").hidden) { scrollTo(0, listScroll); b = titleOf(old); } else if (!el("#roleView").hidden && a) b = el("#roleView h1");
+        name(b, "fx-title"); after();
+      });
+      const done = () => { name(a, ""); name(b, ""); }; t.finished.then(done, done); t.ready.catch(() => {});
+    };
+    document.addEventListener("click", e => { if (e.target.closest("#grid a, #fresh a")) listScroll = scrollY; }, true);
+  }
+}
+</script>
 </body>
 </html>
