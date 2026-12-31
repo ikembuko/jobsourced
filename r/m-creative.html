@@ -1152,6 +1152,19 @@ body:has(.jd .applybar) footer { padding-bottom: 104px; }
 @media (max-width: 900px) { .agpill, .agigo { height: 54px; } }
 @media (prefers-reduced-motion: reduce) { .agpill input, .agigo, .jside .agigo { animation: none; } }
 @media (min-width: 901px) { .agpill input { font-size: 15px; } } .agpill input, .jside .agpill input { padding: 0 18px; } .agin .agerr { margin-left: 18px; }
+/* Computers: opening the email field at the top moves nothing else. The green area keeps its size and the form opens in space kept for it. */
+@media (min-width: 901px) {
+  .jd .jhead { align-items: start; min-height: 312px; box-sizing: border-box; padding-bottom: 40px; } .jd .jtitle { padding-top: 4px; }
+  .jd .jbuy { padding-top: 4px; } .rp.jd.jd.jd .jbuy .sumpay { margin-bottom: 8px; } .jbuy .agslot { height: 58px !important; z-index: 1; } .jbuy .agslot > .agin { position: absolute; inset: 0 0 auto; }
+  .jbuy:has(.agslot.on) .vsel, .jbuy:has(.agslot.on) .share { visibility: hidden; }
+}
+/* The tap plays as one slow move of about a second: the button glides down, its label changes, then the field and the small print appear. */
+.rp.jd.jd.jd .jbuy .apply { min-height: 56px; } @media (min-width: 901px) { .jbuy .agslot { height: 56px !important; } } @media (max-width: 900px) { .rp.jd.jd.jd .jbuy .apply { min-height: 54px; } }
+.agslot { transition: height .42s cubic-bezier(.4, 0, .2, 1); } .agslot.on { transition: height .9s cubic-bezier(.5, 0, .15, 1); } .agslot.on > .apply { transition: none; }
+.agigo, .jside .agigo { animation: agdown .9s cubic-bezier(.5, 0, .15, 1) both; } .agigo::before { content: "Apply now"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; animation: agout .4s .12s ease both; } .agigo span { animation: aginp .45s .3s ease both; }
+.agpill { animation: aginp .5s .22s ease both; } .agpill input, .jside .agpill input { animation: aginp .5s .5s ease both; } .agin .agfine { animation: aginp .5s .62s ease both; }
+@keyframes agout { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .agslot, .agslot.on, .agpill, .agpill input, .jside .agpill input, .agigo, .jside .agigo, .agigo span, .agigo::before, .agin .agfine { animation: none; transition: none; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org/", "@type": "JobPosting", "title": "Creative Professional", "description": "<p>For creative professionals: evaluate briefs, concepts and AI-generated creative work.<\/p><p>What you do:<\/p><ul><li>Judge real creative briefs, concepts and finished work.<\/li><li>Review AI creative output (copy, design direction, scripts, storyboards, edits) for originality and craft.<\/li><li>Write realistic scenarios from your own work: briefs, revisions and client feedback.<\/li><li>Show where AI falls short on creative judgment and taste.<\/li><\/ul><p>What you need:<\/p><ul><li>Currently employed full time in a creative role: designer, illustrator, editor, animator, photographer, writer or art director.<\/li><li>Based in the United States or Canada.<\/li><li>2+ years of professional experience.<\/li><li>A portfolio or body of work.<\/li><\/ul>", "datePosted": "2026-12-06", "validThrough": "2027-01-13", "employmentType": "CONTRACTOR", "hiringOrganization": {"@type": "Organization", "name": "micro1", "sameAs": "https://www.micro1.ai"}, "jobLocationType": "TELECOMMUTE", "applicantLocationRequirements": [{"@type": "Country", "name": "USA"}, {"@type": "Country", "name": "Canada"}], "directApply": false, "baseSalary": {"@type": "MonetaryAmount", "currency": "USD", "value": {"@type": "QuantitativeValue", "minValue": 20, "maxValue": 80, "unitText": "HOUR"}}}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="afba6a1b-452e-453f-9350-a9ff25c06b3d"></script>
@@ -1213,18 +1226,18 @@ body:has(.jd .applybar) footer { padding-bottom: 104px; }
       '<a class="agigo" target="_blank" rel="noopener nofollow sponsored" data-track="Apply" data-gate="off"><span>Continue</span></a>' +
       '<p class="agfine">We will notify you of any future jobs and pass your email to micro1 to fill in its form. <a href="https://jobsourced.com/#privacy" target="_blank" rel="noopener">Privacy</a> &nbsp;<button type="button" class="agback">Cancel</button></p>';
     slot.append(f); slot.classList.add("on"); a.inert = true;
-    var inp = f.querySelector("input"), go = f.querySelector(".agigo"), err = f.querySelector(".agerr"), ok = function (v) { return /^\S+@\S+\.\S+$/.test(v); };
+    var born = Date.now(), inp = f.querySelector("input"), go = f.querySelector(".agigo"), err = f.querySelector(".agerr"), ok = function (v) { return /^\S+@\S+\.\S+$/.test(v); };
     var size = function (from) { slot.style.height = from + "px"; void slot.offsetHeight; slot.style.height = (slot.classList.contains("on") ? f.offsetHeight : a.offsetHeight) + "px"; };
     var sync = function () { go.dataset.role = a.dataset.role || ""; go.href = withEmail(a.href, ok(inp.value.trim()) ? inp.value.trim() : ""); };
     var shut = function (focus) { if (!slot.classList.contains("on")) return; var h = slot.offsetHeight; slot.classList.remove("on"); f.inert = true; a.inert = false; size(h); setTimeout(function () { f.remove(); slot.style.height = ""; }, 460); if (focus) a.focus({ preventScroll: true }); };
     // Long emails: the text steps down so all of it shows. Phones stay at 16px, because iPhones zoom the page below that.
     var fitText = function () { inp.style.fontSize = ""; if (innerWidth > 900) [14, 13, 12].forEach(function (n) { if (inp.scrollWidth > inp.clientWidth) inp.style.fontSize = n + "px"; }); };
     inp.value = draft; sync(); fitText(); size(h0); inp.focus({ preventScroll: true }); ev("Apply box", a.dataset.role);
-    setTimeout(function () { if (slot.classList.contains("on")) slot.style.height = "auto"; }, 520);
+    setTimeout(function () { if (slot.classList.contains("on")) slot.style.height = "auto"; }, 1000);
     inp.addEventListener("input", function () { draft = inp.value; err.hidden = true; fitText(); inp.removeAttribute("aria-invalid"); sync(); });
     f.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(true); else if (e.key === "Enter" && e.target === inp) { e.preventDefault(); go.click(); } });
     go.addEventListener("click", function (e) {
-      var em = inp.value.trim(); if (go.dataset.done) { e.preventDefault(); return; }
+      var em = inp.value.trim(); if (go.dataset.done || (!em && Date.now() - born < 700)) { e.preventDefault(); e.stopPropagation(); return; }
       if (!ok(em)) { e.preventDefault(); e.stopPropagation(); err.hidden = false; inp.setAttribute("aria-invalid", "true"); inp.focus(); return; }
       var role = a.dataset.role || ""; keep(em); sync();
       try { fetch(EP, { method: "POST", keepalive: true, headers: { Accept: "application/json" }, body: new URLSearchParams({ email: em, field: "Apply: " + role + (source() ? " | " + source() : ""), date: new Date().toISOString() }) }).catch(function () {}); } catch (x) {}
