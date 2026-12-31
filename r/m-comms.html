@@ -996,6 +996,93 @@ body.is-biz .chip[aria-pressed="true"] { background: var(--biz); }
 .rp:not(.biz) .steps > li::before { color: var(--ink); }
 .rp:not(.biz) .vidplay { background: #F6F7F6; border-color: #CDD2CF; border-radius: 14px; }
 .shico { border-color: #CDD2CF; border-radius: 50%; }
+
+/* Button text one pixel smaller, phones only (Ike, 29 Dec) */
+@media (max-width: 760px) {
+  .card .more { font-size: 13px; min-height: 44px; padding: 8px 18px; }
+  .rp:not(.biz) .apply { font-size: 15px; }
+}
+
+/* Short job pages: checklist first, details on tap */
+.rp:not(.biz) .needs > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
+.rp:not(.biz) .needs > ul > li { padding-left: 32px; line-height: 1.45; }
+.rp:not(.biz) .rmain .needs > ul:not(.versions) > li::before { left: 0; top: .02em; width: 21px; height: 21px; border-radius: 50%; opacity: 1; background: #0E5A43 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 21'%3E%3Cpath d='M6 10.800l3.100 3.100L15.200 7.600' fill='none' stroke='white' stroke-width='1.900' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 21px no-repeat; }
+.rp:not(.biz) .rmain details > summary { list-style: none; cursor: pointer; } .rp:not(.biz) .rmain details > summary::-webkit-details-marker { display: none; }
+.showmore { margin-top: 2px; } .showmore > ul { margin-top: 2px !important; }
+.showmore > summary { display: inline-flex; align-items: center; min-height: 40px; font-size: 15px; font-weight: 600; color: #0E5A43; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.showmore[open] > summary { display: none; }
+.rp:not(.biz) .fold { border-top: 1px solid var(--line); margin-top: 6px; }
+.rp:not(.biz) .fold > summary, .rp:not(.biz) .steps details > summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.rp:not(.biz) .fold > summary::after, .rp:not(.biz) .steps details > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -4px 4px 0 0; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .25s; opacity: .7; }
+.rp:not(.biz) .fold[open] > summary::after, .rp:not(.biz) .steps details[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.rp:not(.biz) .fold > ul { padding-bottom: 10px !important; }
+.rp:not(.biz) .steps { gap: 0; } .rp:not(.biz) .steps > li { align-items: start; border-top: 1px solid var(--line); } .rp:not(.biz) .steps > li:first-child { border-top: 0; }
+.rp:not(.biz) .steps > li::before { padding-top: 11px; font-size: 22px; } .rp:not(.biz) .steps details { min-width: 0; } .rp:not(.biz) .steps h3 { margin: 0; } .rp:not(.biz) .steps .body { padding: 2px 0 16px; }
+.showmore summary:focus-visible, .fold summary:focus-visible, .steps summary:focus-visible { outline: 2px solid #0E5A43; outline-offset: 3px; border-radius: 6px; }
+@media (max-width: 760px) { .rp:not(.biz) .needs > ul { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+.rp:not(.biz) .rmain > section:has(> .fold:last-child) { padding-bottom: 8px; } .rp:not(.biz) .rmain > section:has(> .steps:last-child) { padding-bottom: 8px; }
+
+.rp:not(.biz) .vidopen { margin: 20px 0 0; } .rp:not(.biz) .vidopen .vid { margin-top: 0; }
+
+/* Job pages, open layout (30 Dec 2026). No boxes: type, space and one hairline between sections. */
+.rp.jd.jd.jd { gap: 0; position: relative; z-index: 2; }
+.rp.jd.jd.jd .rhero { display: block; max-width: none; padding: 30px 0 0; }
+.rp.jd.jd.jd .rhero::before { top: -48px; bottom: 0; background: radial-gradient(70% 110% at 92% 100%, rgba(29, 128, 92, .50), transparent 72%), linear-gradient(180deg, #13201B 0%, #0F2E24 100%); }
+.jd .jhead { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 72px; align-items: end; padding-bottom: 60px; }
+.jd .jtitle { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.rp.jd.jd.jd .rhero h1 { font-size: clamp(38px, 5.6vw, 72px); line-height: 1.02; letter-spacing: -.045em; text-wrap: balance; margin: 0; max-width: 13em; }
+.rp.jd.jd.jd .rhero .lede { font-size: clamp(17px, 1.7vw, 21px); line-height: 1.5; max-width: 34em; margin: 0; text-wrap: pretty; }
+.jd .jbuy { display: flex; flex-direction: column; gap: 10px; }
+.rp.jd.jd.jd .jbuy .sumpay { gap: 4px; margin-bottom: 12px; } .rp.jd.jd.jd .jbuy .amt { font-size: 46px; line-height: 1; letter-spacing: -.04em; font-weight: 500; color: #FFFFFF; } .rp.jd.jd.jd .jbuy .amt.plain { font-size: 26px; line-height: 1.2; letter-spacing: -.02em; }
+.rp.jd.jd.jd .jbuy .per { font-size: 16px; color: rgba(255, 255, 255, .72); }
+.rp.jd.jd.jd .jbuy .apply { width: 100%; min-height: 58px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; background: #FFFFFF; border-color: #FFFFFF; color: #0F2E24; }
+@media (hover: hover) { .rp.jd.jd.jd .jbuy .apply:hover { background: #DDEBE4; border-color: #DDEBE4; color: #0F2E24; } }
+.rp.jd.jd.jd .jbuy .refnote, .rp.jd.jd.jd .jbuy .vsel, .rp.jd.jd.jd .jbuy .share { margin: 0; font-size: 14px; text-align: left; color: rgba(255, 255, 255, .72); } .rp.jd.jd.jd .jbuy .vsel strong, .rp.jd.jd.jd .jbuy .vsel a { color: #FFFFFF; }
+.rp.jd.jd.jd .rhero .sfacts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 260px); gap: 28px; margin: 0; padding: 26px 0 34px; border: 0; border-top: 1px solid rgba(255, 255, 255, .18); }
+.rp.jd.jd.jd .rhero .sfacts > div { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 5px; padding: 0; border: 0; min-width: 0; }
+.rp.jd.jd.jd .rhero .sfacts dt { font-size: 14px; color: rgba(255, 255, 255, .66); } .rp.jd.jd.jd .rhero .sfacts dd { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.35; color: #FFFFFF; text-align: left; overflow-wrap: anywhere; }
+.rp.jd.jd.jd .rgrid { display: block; }
+.rp.jd.jd.jd .rmain { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+.rp.jd.jd.jd .rmain > section { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 72px; align-items: start; padding: 58px 0; margin: 0; background: none; border: 0; border-radius: 0; }
+.rp.jd.jd.jd .rmain > * + section { border-top: 1px solid #DDE1DE; }
+.rp.jd.jd.jd .rmain > section > h2 { margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -.04em; font-weight: 500; text-wrap: balance; }
+.jd .jbody { min-width: 0; max-width: 700px; padding-top: 5px; } .jd .jbody > :first-child { margin-top: 0; }
+.rp.jd.jd.jd .jbody li, .rp.jd.jd.jd .jbody p:not(.fine):not(.vidalt) { font-size: 18px; line-height: 1.55; } .rp.jd.jd.jd .jbody ul { gap: 14px; margin: 0; }
+.rp.jd.jd.jd .jbody ul.one > li { padding-left: 0; } .rp.jd.jd.jd .jbody ul.one:not(.versions) > li::before { display: none; }
+.rp.jd.jd.jd .needs .jbody > ul, .rp.jd.jd.jd .needs .showmore > ul { display: flex; flex-direction: column; gap: 0; }
+.rp.jd.jd.jd .needs .jbody > ul > li, .rp.jd.jd.jd .needs .showmore > ul > li { padding: 17px 0 17px 42px; border-top: 1px solid #E6E9E7; line-height: 1.5; } .rp.jd.jd.jd .needs .jbody > ul > li:first-child { border-top: 0; padding-top: 0; }
+.rp.jd.jd.jd .rmain .needs ul:not(.versions) > li::before { content: ""; position: absolute; left: 2px; top: 23px; width: 18px; height: 9px; border: solid #0E5A43; border-width: 0 0 2px 2px; border-radius: 0; background: none; opacity: 1; transform: rotate(-45deg) scale(.86); } .rp.jd.jd.jd .rmain .needs .jbody > ul:not(.versions) > li:first-child::before { top: 6px; }
+.rp.jd.jd.jd .rmain .needs .fold ul:not(.versions) > li { padding-left: 42px; } .rp.jd.jd.jd .rmain .needs .fold ul:not(.versions) > li::before { top: 9px; left: 12px; width: 5px; height: 5px; border: 0; border-radius: 50%; background: #0E5A43; transform: none; }
+.rp.jd.jd.jd .showmore > ul { margin-top: 14px !important; } .rp.jd.jd.jd .needs .showmore > ul { margin-top: 0 !important; } .rp.jd.jd.jd .showmore > summary { margin-top: 12px; font-size: 16px; }
+.rp.jd.jd.jd .fold { margin-top: 26px; border-top: 1px solid #DDE1DE; } .rp.jd.jd.jd .fold > summary { min-height: 62px; font-size: 18px; font-weight: 500; } .rp.jd.jd.jd .fold > ul { padding: 4px 0 24px !important; }
+.rp.jd.jd.jd .steps > li { padding: 0; border-top: 1px solid #DDE1DE; } .rp.jd.jd.jd .steps > li:first-child { border-top: 0; } .rp.jd.jd.jd .steps > li::before { padding-top: 17px; font-size: 24px; line-height: 1.2; color: #0E5A43; }
+.rp.jd.jd.jd .steps details > summary { min-height: 64px; } .rp.jd.jd.jd .steps h3 { font-size: 19px; font-weight: 500; letter-spacing: -.01em; } .rp.jd.jd.jd .steps .body { padding: 0 0 22px; } .rp.jd.jd.jd .steps > li:first-child details > summary { min-height: 56px; margin-top: -8px; } .rp.jd.jd.jd .steps > li:first-child::before { padding-top: 6px; }
+.rp.jd.jd.jd .vidopen { margin: 26px 0 0; }
+.rp.jd.jd.jd .vidplay { position: relative; display: flex; flex-direction: row; align-items: flex-end; gap: 20px; width: 100%; min-height: 300px; padding: 28px; border: 0; border-radius: 18px; color: #FFFFFF; background: radial-gradient(80% 120% at 88% 0%, rgba(38, 150, 108, .55), transparent 70%), linear-gradient(160deg, #13201B, #0F3A2C); }
+.rp.jd.jd.jd .vidplay .vidicon { width: 72px; height: 72px; background: #FFFFFF; transition: transform .3s cubic-bezier(.2, .8, .2, 1); } .rp.jd.jd.jd .vidplay .vidicon::after { left: 29px; top: 24px; border-left: 18px solid #0F2E24; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+.rp.jd.jd.jd .vidplay .vidtext { gap: 4px; padding-bottom: 6px; } .rp.jd.jd.jd .vidplay strong { font-size: 24px; line-height: 1.2; font-weight: 500; letter-spacing: -.025em; color: #FFFFFF; } .rp.jd.jd.jd .vidplay .vidtext span { font-size: 15px; color: rgba(255, 255, 255, .74); }
+@media (hover: hover) { .rp.jd.jd.jd .vidplay:hover .vidicon { transform: scale(1.06); } }
+.rp.jd.jd.jd .vidframe { border-radius: 18px; } .rp.jd.jd.jd .vidalt { margin-top: 12px; font-size: 14px; }
+.rp.jd.jd.jd .vpill span { min-height: 48px; padding: 10px 20px; font-size: 16px; border-color: #C6CCC8; } .rp.jd.jd.jd .vpill input:checked + span { background: #0E5A43; border-color: #0E5A43; } .rp.jd.jd.jd .vinfo { padding: 0; margin-top: 18px; background: none; } .rp.jd.jd.jd #versions .muted { margin-bottom: 18px; }
+.rp.jd.jd.jd .rmain > .rfoot { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 26px 0; border-top: 1px solid #DDE1DE; } .rp.jd.jd.jd .rfoot .jnote { flex: 1 1 320px; } .rp.jd.jd.jd .rfoot .fine { margin: 0; font-size: 14px; }
+.rp.jd.jd.jd .similar { padding-top: 56px; gap: 24px; border-top: 1px solid #DDE1DE; } .rp.jd.jd.jd .rmain > section:has(> .jbody > .fold:last-child) { padding-bottom: 34px; } .rp.jd.jd.jd .similar > h2 { font-size: 34px; letter-spacing: -.04em; margin: 0; }
+.rp.jd.jd.jd .applybar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; margin: 0; align-items: center; gap: 24px; padding: 12px max(24px, calc((100vw - 1100px) / 2)) calc(12px + env(safe-area-inset-bottom, 0px)); background: #FFFFFF; border-top: 1px solid #DDE1DE; box-shadow: none; }
+.rp.jd.jd.jd .applybar.auto { transform: translateY(105%); visibility: hidden; transition: transform .35s cubic-bezier(.2, .8, .2, 1), visibility 0s .35s; } .rp.jd.jd.jd .applybar.auto.on { transform: none; visibility: visible; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.jd .jbart { flex: 1 1 auto; min-width: 0; font-size: 18px; font-weight: 500; letter-spacing: -.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rp.jd.jd.jd .applybar p { flex: 0 0 auto; text-align: right; font-size: 14px; } .rp.jd.jd.jd .applybar .refnote { text-align: right; font-size: 12px; } .rp.jd.jd.jd .applybar .apply { padding: 14px 30px; }
+@media (max-width: 900px) {
+  .rp.jd.jd.jd .rhero { padding-top: 22px; }
+  .jd .jhead { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-bottom: 34px; } .jd .jtitle { gap: 16px; }
+  .rp.jd.jd.jd .jbuy .sumpay { flex-direction: row; align-items: baseline; gap: 10px; margin-bottom: 8px; } .rp.jd.jd.jd .jbuy .amt { font-size: 38px; }
+  .rp.jd.jd.jd .jbuy .apply { min-height: 54px; font-size: 16px; }
+  .rp.jd.jd.jd .rhero .sfacts { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; padding: 24px 0 30px; } .rp.jd.jd.jd .rhero .sfacts dd { font-size: 16px; }
+  .rp.jd.jd.jd .rmain > section { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 40px 0; } .rp.jd.jd.jd .rmain > section > h2, .rp.jd.jd.jd .similar > h2 { font-size: 28px; }
+  .rp.jd.jd.jd .jbody li, .rp.jd.jd.jd .jbody p:not(.fine):not(.vidalt) { font-size: 17px; } .rp.jd.jd.jd .needs .jbody > ul > li, .rp.jd.jd.jd .needs .showmore > ul > li { padding: 15px 0 15px 36px; } .rp.jd.jd.jd .rmain .needs ul:not(.versions) > li::before { top: 21px; }
+  .rp.jd.jd.jd .vidplay { min-height: 210px; padding: 20px; gap: 14px; } .rp.jd.jd.jd .vidplay .vidicon { width: 56px; height: 56px; } .rp.jd.jd.jd .vidplay .vidicon::after { left: 22px; top: 18px; border-left-width: 15px; border-top-width: 10px; border-bottom-width: 10px; } .rp.jd.jd.jd .vidplay strong { font-size: 19px; } .rp.jd.jd.jd .vidplay .vidtext { padding-bottom: 0; }
+  .rp.jd.jd.jd .similar { padding-top: 40px; }
+  .jd .jbart { display: none; } .rp.jd.jd.jd .applybar { padding-left: 20px; padding-right: 20px; } .rp.jd.jd.jd .applybar p { flex: 1 1 auto; text-align: left; } .rp.jd.jd.jd .applybar .refnote { text-align: left; } .rp.jd.jd.jd .applybar .apply { padding: 12px 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .rp.jd.jd.jd .applybar.auto, .rp.jd.jd.jd .applybar.auto.on, .rp.jd.jd.jd .vidplay .vidicon { transition: none; } }
+body:has(.jd .applybar) footer { padding-bottom: 104px; }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="afba6a1b-452e-453f-9350-a9ff25c06b3d"></script>
 </head>
@@ -1013,7 +1100,7 @@ body.is-biz .chip[aria-pressed="true"] { background: var(--biz); }
     </nav>
     <span class="status" id="stamp"></span>
   </header>
-<main class="view"><article class="rp"><a class="back" href="/">← All roles</a><header class="rhero"><p class="meta"><span class="new closed">Closed</span><span class="cat">Business, marketing and finance</span></p><h1>Communications and Design Specialist</h1><p class="lede">This role is no longer on JobSourced. micro1 may have filled it or stopped taking applications. The roles below are open now.</p><p><a class="apply" href="/">See all open roles</a></p></header><section class="similar"><h2>Open roles like this</h2><ul class="grid"><li class="card"><div class="main"><p class="meta"><span class="new ww">Open worldwide</span><span class="cat">Business, marketing and finance</span><span class="seen">Viewed</span></p><h2>Private Equity Specialist</h2><p class="where"><span>Based in:</span> Remote</p><p class="where"><span>Needs:</span> 1+ years of hands-on work in private equity, private credit or a closely related area</p><p class="src">On Vetto. Open 29 Dec</p></div><div class="side"><p class="pay"><span class="amt">$25–100</span><span class="per">per hour</span></p><a class="more" href="/r/v-pe-credit.html" aria-label="View role: Private Equity Specialist">View role</a></div></li><li class="card"><div class="main"><p class="meta"><span class="new ww">Open worldwide</span><span class="cat">Business, marketing and finance</span><span class="seen">Viewed</span></p><h2>Auditor</h2><p class="where"><span>Based in:</span> Remote, worldwide</p><p class="where"><span>Needs:</span> Hands-on internal or external audit experience</p><p class="src">On micro1. Posted 18 Dec</p></div><div class="side"><p class="pay"><span class="amt">$30–90</span><span class="per">per hour</span></p><a class="more" href="/r/m-audit.html" aria-label="View role: Auditor">View role</a></div></li><li class="card"><div class="main"><p class="meta"><span class="new ww">Open worldwide</span><span class="cat">Business, marketing and finance</span><span class="seen">Viewed</span></p><h2>Quality Manager</h2><p class="where"><span>Based in:</span> Remote</p><p class="where"><span>Needs:</span> Experience leading quality assurance, audit or review work</p><p class="src">On Mercor. Posted 18 Dec</p></div><div class="side"><p class="pay"><span class="amt">$80</span><span class="per">per hour</span></p><a class="more" href="/r/k-quality-lead.html" aria-label="View role: Quality Manager">View role</a></div></li></ul></section></article></main>
+<main class="view"><article class="rp"><a class="back" href="/">← All roles</a><header class="rhero"><p class="meta"><span class="new closed">Closed</span><span class="cat">Business, marketing and finance</span></p><h1>Communications and Design Specialist</h1><p class="lede">This role is no longer on JobSourced. micro1 may have filled it or stopped taking applications. The roles below are open now.</p><p><a class="apply" href="/">See all open roles</a></p></header><section class="similar"><h2>Open roles like this</h2><ul class="grid"><li class="card"><div class="main"><p class="meta"><span class="new ww">Open worldwide</span><span class="cat">Business, marketing and finance</span><span class="seen">Viewed</span></p><h2>Private Equity Specialist</h2><p class="where"><span>Based in:</span> Remote</p><p class="where"><span>Needs:</span> 1+ years of hands-on work in private equity, private credit or a closely related area</p><p class="src">On Vetto. Open 30 Dec</p></div><div class="side"><p class="pay"><span class="amt">$25–100</span><span class="per">per hour</span></p><a class="more" href="/r/v-pe-credit.html" aria-label="View role: Private Equity Specialist">View role</a></div></li><li class="card"><div class="main"><p class="meta"><span class="new ww">Open worldwide</span><span class="cat">Business, marketing and finance</span><span class="seen">Viewed</span></p><h2>Auditor</h2><p class="where"><span>Based in:</span> Remote, worldwide</p><p class="where"><span>Needs:</span> Hands-on internal or external audit experience</p><p class="src">On micro1. Posted 18 Dec</p></div><div class="side"><p class="pay"><span class="amt">$30–90</span><span class="per">per hour</span></p><a class="more" href="/r/m-audit.html" aria-label="View role: Auditor">View role</a></div></li><li class="card"><div class="main"><p class="meta"><span class="new ww">Open worldwide</span><span class="cat">Business, marketing and finance</span><span class="seen">Viewed</span></p><h2>Quality Manager</h2><p class="where"><span>Based in:</span> Remote</p><p class="where"><span>Needs:</span> Experience leading quality assurance, audit or review work</p><p class="src">On Mercor. Posted 18 Dec</p></div><div class="side"><p class="pay"><span class="amt">$80</span><span class="per">per hour</span></p><a class="more" href="/r/k-quality-lead.html" aria-label="View role: Quality Manager">View role</a></div></li></ul></section></article></main>
 <footer>
     <div class="fcols">
       <div class="fbrand">
@@ -1097,6 +1184,11 @@ body.is-biz .chip[aria-pressed="true"] { background: var(--biz); }
     });
     counts(); new MutationObserver(counts).observe(el("#chips"), { childList: true, subtree: true, characterData: true });
   }
+
+  // Job pages: the Apply bar shows once the main Apply button has scrolled out of view.
+  let barIO = null;
+  const applyBar = () => { if (barIO) barIO.disconnect(); const b = el(".jd .jbuy .apply"), bar = el(".jd .applybar"); if (!b || !bar) return; bar.classList.add("auto"); barIO = new IntersectionObserver(es => { const e = es[es.length - 1], on = !e.isIntersecting && e.boundingClientRect.top < 0; bar.classList.toggle("on", on); bar.inert = !on; }); barIO.observe(b); };
+  if (!bot) { applyBar(); if (board) { const v = el("#roleView"); if (v) new MutationObserver(applyBar).observe(v, { childList: true }); } }
 
   if (!calm && !bot) {
     // Reveal: only things below the first screen wait, and each shows just before it is reached.
