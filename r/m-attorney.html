@@ -1113,6 +1113,13 @@ body:has(.jd .applybar) footer { padding-bottom: 104px; }
   .rp.jd.jd.jd .jside .sfacts { display: block; margin: 6px 0 0; padding: 0; border: 0; } .rp.jd.jd.jd .jside .sfacts > div { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border: 0; border-top: 1px solid #E6E9E7; }
   .rp.jd.jd.jd .jside .sfacts dt { flex: none; font-size: 15px; color: var(--muted); } .rp.jd.jd.jd .jside .sfacts dd { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.4; text-align: right; overflow-wrap: anywhere; }
 }
+
+/* Computers: pay and button stay in the green top; the panel fades in once they have scrolled away. */
+@media (min-width: 901px) {
+  .jd .jbuy { display: flex; } .rp.jd.jd.jd .rhero .sfacts { display: grid; } .rp.jd.jd.jd .rhero { min-height: 0; } .jd .jhead { padding-bottom: 54px; }
+  .rp.jd.jd.jd .jside { margin-top: 44px; } .rp.jd.jd.jd .jside.auto { opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .28s, transform .35s cubic-bezier(.2, .8, .2, 1), visibility 0s .35s; } .rp.jd.jd.jd .jside.auto.on { opacity: 1; visibility: visible; transform: none; transition: opacity .28s, transform .35s cubic-bezier(.2, .8, .2, 1); }
+}
+@media (prefers-reduced-motion: reduce) { .rp.jd.jd.jd .jside.auto, .rp.jd.jd.jd .jside.auto.on { transition: none; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org/", "@type": "JobPosting", "title": "Lawyer, Legal Research", "description": "<p>For attorneys who can research the law and explain their reasoning clearly.<\/p><p>What you do:<\/p><ul><li>Research a legal question and work out the correct analysis and conclusion.<\/li><li>Decide which authorities bind, which persuade, and whether they are still good law.<\/li><li>Check citations and Bluebook form.<\/li><li>Review other experts&#39; analysis and say whether it is right.<\/li><\/ul><p>What you need:<\/p><ul><li>A JD from a US law school and an active US bar licence.<\/li><li>Active practice, with hands-on legal research and writing in the last 12 months.<\/li><li>Between 3 and 15 years of experience.<\/li><li>Experience with questions where the law is unsettled.<\/li><\/ul><p>Good to know:<\/p><ul><li>About 5 hours per short task, about 10 hours per long task.<\/li><li>10+ hours a week, on a flexible schedule.<\/li><\/ul>", "datePosted": "2026-12-07", "validThrough": "2027-01-13", "employmentType": "CONTRACTOR", "hiringOrganization": {"@type": "Organization", "name": "micro1", "sameAs": "https://www.micro1.ai"}, "jobLocationType": "TELECOMMUTE", "applicantLocationRequirements": [{"@type": "Country", "name": "USA"}], "directApply": false, "baseSalary": {"@type": "MonetaryAmount", "currency": "USD", "value": {"@type": "QuantitativeValue", "minValue": 80, "maxValue": 150, "unitText": "HOUR"}}}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="afba6a1b-452e-453f-9350-a9ff25c06b3d"></script>
@@ -1224,7 +1231,7 @@ body:has(.jd .applybar) footer { padding-bottom: 104px; }
 
   // Job pages: the Apply bar shows once the main Apply button has scrolled out of view.
   let barIO = null;
-  const applyBar = () => { if (barIO) barIO.disconnect(); const b = el(".jd .jbuy .apply"), bar = el(".jd .applybar"); if (!b || !bar) return; bar.classList.add("auto"); barIO = new IntersectionObserver(es => { const e = es[es.length - 1], on = !e.isIntersecting && e.boundingClientRect.top < 0; bar.classList.toggle("on", on); bar.inert = !on; }); barIO.observe(b); };
+  const applyBar = () => { if (barIO) barIO.disconnect(); const b = el(".jd .jbuy .apply"), bar = el(".jd .applybar"); if (!b || !bar) return; bar.classList.add("auto"); const side = el(".jd .jside"); if (side) side.classList.add("auto"); barIO = new IntersectionObserver(es => { const e = es[es.length - 1], on = !e.isIntersecting && e.boundingClientRect.top < 0; bar.classList.toggle("on", on); bar.inert = !on; if (side) { side.classList.toggle("on", on); side.inert = !on; } }); barIO.observe(b); };
   if (!bot) { applyBar(); if (board) { const v = el("#roleView"); if (v) new MutationObserver(applyBar).observe(v, { childList: true }); } }
 
   if (!calm && !bot) {
