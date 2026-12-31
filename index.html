@@ -1179,6 +1179,34 @@ body:has(.jd .applybar) footer { padding-bottom: 104px; }
   .jd .applybar > .agslot { transition: height .6s cubic-bezier(.45, 0, .2, 1); } .jd .applybar > .agslot.on { transition: height .9s cubic-bezier(.5, 0, .15, 1); } .jd .applybar > .agslot > .agin { transition: opacity .4s ease; } .jd .applybar > .agslot:not(.on) > .agin { position: static; }
   .applybar > .apply { transition: opacity .4s ease .15s; }
 }
+
+/* Homepage, 30 Dec 2026: four facts per box, one row of fields, wider search, one green top. */
+.wrap:has(> #listView:not([hidden])) > .top { background: none; box-shadow: none; position: relative; z-index: 3; }
+#listView > .lead::before { top: -160px; margin-top: 0; background: radial-gradient(60% 80% at 92% 100%, rgba(29, 128, 92, .50), transparent 72%), linear-gradient(180deg, #13201B 0%, #0F2E24 100%); }
+#listView > .lead h1 { font-size: clamp(38px, 5.6vw, 72px); line-height: 1.02; letter-spacing: -.045em; max-width: none; text-wrap: balance; }
+#listView .leadtext { gap: 20px; }
+@media (min-width: 901px) { .find input[type="search"], .find input[type="search"]:focus, .find input[type="search"]:not(:placeholder-shown) { flex: 1 1 auto; width: auto; max-width: none; min-height: 56px; font-size: 17px; } .sortl select { min-height: 56px; font-size: 16px; } }
+.chip svg { display: none; } .chip { font-size: 15px; } @media (min-width: 1100px) { .chips { flex-wrap: nowrap; justify-content: flex-start; gap: 8px; } .chip { white-space: nowrap; padding-inline: 15px; } }
+.card { padding: 26px; gap: 22px; } .card .main { display: flex; flex-direction: column; gap: 0; flex: 1; }
+.card .cmeta { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 24px; margin: 0 0 14px; font-size: 14px; color: var(--muted); } .card .cplace { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card .cflag { flex: none; font-size: 13px; font-weight: 600; color: #0E5A43; } .card .cflag.seen { color: var(--muted); font-weight: 500; }
+.card h2 { font-size: 24px; font-weight: 500; line-height: 1.15; letter-spacing: -.03em; margin: 0 0 10px; } .card .cneed { font-size: 15px; line-height: 1.5; color: #46524C; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0; text-wrap: pretty; }
+.card .side { border-top: 0; padding-top: 0; align-items: flex-end; } .card .amt { font-size: 32px; letter-spacing: -.04em; } .card .amt.plain { font-size: 20px; letter-spacing: -.02em; }
+::view-transition-group(fx-title) { animation-duration: .85s; animation-timing-function: cubic-bezier(.5, 0, .15, 1); } ::view-transition-new(root) { animation-duration: .8s; } ::view-transition-old(root) { animation-duration: .35s; }
+@media (max-width: 760px) { .card { padding: 22px; gap: 18px; } .card h2 { font-size: 22px; } .card .amt { font-size: 29px; } #listView .leadtext { gap: 14px; } }
+@media (min-width: 1100px) { .chips { gap: 6px; } .chip { padding-inline: 13px; font-size: 14.5px; gap: 6px; } }
+.card .csrc { margin: auto 0 0; padding-top: 14px; font-size: 14px; line-height: 1.4; color: var(--muted); } .card { gap: 18px; } .card .side { border-top: 1px solid #DADEDB; padding-top: 18px; }
+/* Featured role and facts strip in the green top. */
+.feat { display: none; }
+@media (min-width: 901px) {
+  #listView > .lead .leadtext { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 22px 72px; align-items: start; } #listView .leadtext h1, #listView .leadtext > p { grid-column: 1; } #listView .leadtext h1 { align-self: end; }
+  .feat:not([hidden]) { display: flex; flex-direction: column; grid-column: 2; grid-row: 1 / span 2; align-self: end; } .feat p { margin: 0; color: #FFFFFF; } .feat .fname { font-size: 18px; font-weight: 500; } .feat .famt { font-family: var(--font-display); font-size: 46px; font-weight: 500; line-height: 1; letter-spacing: -.04em; margin: 14px 0 6px; } .feat .fper { font-size: 16px; color: rgba(255, 255, 255, .72); }
+  .fgo { display: flex; align-items: center; justify-content: center; min-height: 56px; margin-top: 20px; border-radius: 999px; background: #FFFFFF; color: #0F2E24; font-size: 17px; font-weight: 600; text-decoration: none; } .fgo:hover { background: #DDEBE4; }
+  #listView > .lead .proof { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 260px); gap: 28px; margin: 26px 0 0; padding: 24px 0 0; border-top: 1px solid rgba(255, 255, 255, .18); } #listView > .lead .proof > div { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 5px; } #listView > .lead .proof dt { font-size: 14px; } #listView > .lead .proof dd { font-size: 17px; font-weight: 500; }
+}
+.fslide { min-height: 118px; transition: opacity .38s ease, transform .5s cubic-bezier(.16, 1, .3, 1); } .fslide.out { opacity: 0; transform: translateY(8px); } .fslide .fname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.35; }
+.fdots { display: flex; gap: 0; margin: 8px 0 -14px -8px; } .fdot { width: 24px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; } .fdot::before { content: ""; position: absolute; left: 8px; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .32); transition: background-color .4s; } .fdot[aria-current="true"]::before { background: #FFFFFF; } .fdot:focus-visible { outline: 2px solid #9BE8C4; outline-offset: -2px; border-radius: 8px; }
+.feat .flab { font-size: 14px; color: rgba(255, 255, 255, .66); margin-bottom: 6px; } .fslide { min-height: 146px; } .feat .fname { font-size: 20px; }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="afba6a1b-452e-453f-9350-a9ff25c06b3d"></script>
 </head>
@@ -1207,6 +1235,7 @@ body:has(.jd .applybar) footer { padding-bottom: 104px; }
         <div><dt>Roles updated</dt><dd id="pChecked"></dd></div>
         <div><dt>No account needed</dt><dd>Free</dd></div>
       </dl>
+      <aside class="feat" id="feat" aria-label="Featured role" hidden></aside>
     </div>
     </section>
     <section class="find" aria-labelledby="findTitle">
@@ -2207,7 +2236,7 @@ function renderChips() {
     return;
   }
   box.innerHTML = rows.map(([v, label, n]) =>
-    '<button type="button" class="chip" data-field="' + esc(v) + '" aria-pressed="' + (state.field === v) + '">' + fieldIcon(v) + esc(label) + '<span class="n">' + n + "</span></button>").join("");
+    '<button type="button" class="chip" data-field="' + esc(v) + '" aria-pressed="' + (state.field === v) + '">' + fieldIcon(v) + esc(({ "General, any background": "Any background", "Software, data and security": "Software and data", "Science and engineering": "Science", "Business, marketing and finance": "Business", "Law and compliance": "Law", "Medicine and life sciences": "Medicine", "Design and media": "Design", "Defence and national security": "Defence" })[label] || label) + '<span class="n">' + n + "</span></button>").join("");
 }
 
 // What the browser remembers for this visitor: the chosen field and the roles already opened. Nothing is sent anywhere.
@@ -2228,11 +2257,10 @@ const money = (lo, hi) => "$" + cents(lo) + (hi > lo ? "–" + cents(hi) : "");
 function cardHTML(o) {
   return '<li class="card">' +
     '<div class="main">' +
-      '<p class="meta">' + (o.hd ? '<span class="new hd">High demand</span>' : "") + (o.isNew ? '<span class="new">New</span>' : "") + (o.lim ? '<span class="new ' + o.lim[1] + '">' + o.lim[0] + "</span>" : "") + '<span class="cat">' + esc(o.f) + "</span>" + (seen.has(o.id) ? '<span class="seen">Viewed</span>' : "") + "</p>" +
+      '<p class="cmeta"><span class="cplace">' + esc(o.lim ? o.lim[0] : /versions/.test(o.whereLabel) ? o.whereLabel.replace(":", "") : o.where || "Remote") + "</span>" + (seen.has(o.id) ? '<span class="cflag seen">Viewed</span>' : o.hd ? '<span class="cflag">High demand</span>' : o.isNew ? '<span class="cflag">New</span>' : "") + "</p>" +
       "<h2>" + esc(o.t) + "</h2>" +
-      '<p class="where"><span>' + o.whereLabel + "</span> " + esc(o.where) + "</p>" +
-      (o.needs ? '<p class="where"><span>Needs:</span> ' + esc(o.needs) + "</p>" : "") +
-      '<p class="src">' + "On " + esc(o.plat) + ". " + esc(o.when) + "</p>" +
+      (o.needs ? '<p class="cneed">' + esc(o.needs.replace(/[.\s]+$/, "")) + "</p>" : "") +
+      '<p class="csrc">On ' + esc(o.plat) + ". " + esc(o.when) + ((/([\d,]+ openings)/.exec(o.where) || [])[1] ? ". " + /([\d,]+ openings)/.exec(o.where)[1] : "") + "</p>" +
     "</div>" +
     '<div class="side">' +
       '<p class="pay"><span class="amt' + (o.per ? "" : " plain") + '">' + esc(o.amt) + "</span>" + (o.per ? '<span class="per">' + esc(o.per) + "</span>" : "") + "</p>" +
@@ -2248,7 +2276,7 @@ function groupPay(ms) {
 }
 function roleCard(j) {
   const [amt, per0] = payParts(j);
-  const per = per0 && j.u === "hr" && j.hi >= PAY_NOTE_FROM ? per0 + ", as listed by " + PLATFORMS[j.p].name + " on " + fmt(checkedOf(j)) : per0;
+  const per = per0 && j.u === "hr" && j.hi >= PAY_NOTE_FROM ? per0 + " on " + PLATFORMS[j.p].name : per0;
   const place = j.loc ? j.loc.replace(/^Remote\s*·\s*/, "") : "Remote";
   return cardHTML({ id: j.id, t: j.t, d: j.d, f: j.f, plat: PLATFORMS[j.p].name, when: whenText(j), hd: hdOn(j), isNew: !!j.posted && ageDays(j.posted) <= NEW_DAYS, lim: limitOf(j),
     whereLabel: "Based in:", where: place + (openOn(j) ? ", " + j.open.toLocaleString("en-US") + " openings" : ""), needs: j.req[0] || "", amt, per });
@@ -2327,6 +2355,8 @@ function renderList() {
     items = easy.concat(mixByField(items.filter(it => !easy.includes(it))));
   }
   items = local.concat(items, away);
+  // Phones have no featured role in the green top, so the general role most people can do leads the list there.
+  if (!state.q && !state.field && state.sort === "new" && matchMedia("(max-width: 900px)").matches) { const k = items.findIndex(it => it.j && it.j.id === "m-generalist"); if (k > 0) items.unshift(items.splice(k, 1)[0]); }
   const gb = $("geoAll");
   if (gb) { const awayN = GEO.test && !state.q ? JOBS.filter(j => matches(j, false, false, true) && !openHereJob(j)).length : 0;
     gb.hidden = !awayN; gb.textContent = state.anywhere ? "Show only roles open in " + GEO.name : "Show " + awayN + " more " + (awayN === 1 ? "role" : "roles") + " for other countries"; }
@@ -4018,6 +4048,24 @@ const openRole = () => {
 };
 { const a = renderRole, b = renderGroup; renderRole = j => { a(j); briefRole(); openRole(); }; renderGroup = (k, ms) => { b(k, ms); briefRole(); openRole(); }; }
 
+// Green top: one open role from each field in turn. It pauses on hover and focus, stops once someone picks a dot, and stays still for visitors who ask for less motion.
+{
+  const box = $("feat"), PICKS = ["m-generalist", "k-physician-data", "m-swe-workflows", "m-trans-atty"], BACKUP = ["General, any background", "Medicine and life sciences", "Software, data and security", "Law and compliance"];
+  // Four chosen roles. If one closes, or the visitor cannot apply for it, the widest-open role with a short name in the same field takes its place.
+  let list = [], at = 0, timer = 0, held = false, picked = false, sig = "";
+  const show = i => { at = i; const j = list[i], [a, u] = payParts(j), s = box.querySelector(".fslide"); s.innerHTML = '<p class="flab">Featured role</p><p class="fname">' + esc(j.t) + '</p><p class="famt">' + esc(a) + '</p><p class="fper">' + esc(u) + ". " + esc((limitOf(j) || ["Remote"])[0]) + ".</p>"; const go = box.querySelector(".fgo"); go.href = "#" + j.id; go.dataset.role = j.id; go.setAttribute("aria-label", "View role: " + j.t); box.querySelectorAll(".fdot").forEach((d, k) => d.setAttribute("aria-current", k === i)); };
+  const turn = i => { const s = box.querySelector(".fslide"); if (matchMedia("(prefers-reduced-motion: reduce)").matches) return show(i); s.classList.add("out"); setTimeout(() => { show(i); s.classList.remove("out"); }, 380); };
+  const tick = () => { if (!held && !picked && !document.hidden && !$("listView").hidden && list.length > 1) turn((at + 1) % list.length); };
+  window.renderFeat = () => {
+    if (!box) return; const ok = JOBS.filter(j => isLive(j) && isRecent(j) && j.u === "hr" && (GEO.test ? openHereJob(j) : (limitOf(j) || [])[1] === "ww"));
+    list = PICKS.map((id, k) => ok.find(j => j.id === id) || ok.filter(j => j.f === BACKUP[k] && !PICKS.includes(j.id) && j.t.length < 28).sort((a, b) => ((limitOf(b) || [])[1] === "ww") - ((limitOf(a) || [])[1] === "ww") || (b.open || 0) - (a.open || 0))[0]).filter(Boolean);
+    const now = list.map(j => j.id).join(); box.hidden = !list.length; if (!list.length || now === sig) return; sig = now;
+    box.innerHTML = '<div class="fslide"></div><a class="fgo" data-track="Featured">View role</a><div class="fdots">' + list.map(j => '<button type="button" class="fdot" aria-label="Show ' + esc(j.t) + '"></button>').join("") + "</div>";
+    box.querySelectorAll(".fdot").forEach((d, i) => d.addEventListener("click", () => { picked = true; turn(i); })); show(0);
+    clearInterval(timer); if (!navigator.webdriver && !matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(tick, 5500);
+  };
+  if (box) { box.addEventListener("pointerenter", () => { held = true; }); box.addEventListener("pointerleave", () => { held = false; }); box.addEventListener("focusin", () => { held = true; }); box.addEventListener("focusout", () => { held = false; }); const a = renderList; renderList = () => { a(); renderFeat(); }; }
+}
 start();
 </script>
 <script id="fx">
